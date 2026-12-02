@@ -67,7 +67,7 @@ export const fallbackSiteSettings: SiteSettings = {
     'Last-Mile & Fleet Operations',
     'Operations Planning & Optimization',
     'Project Implementation & Process Design',
-    'SLA, Analytics & Reporting',
+    'Analytics & Performance Reporting',
   ],
   badgeText: 'OPEN TO OPPORTUNITIES',
   aboutHeadline: 'Every role built the next.',
@@ -88,6 +88,7 @@ export const fallbackSiteSettings: SiteSettings = {
   location: 'Al Khobar, Eastern, Saudi Arabia',
   socialLinks: [
     { platform: 'LinkedIn', url: 'https://www.linkedin.com/in/mohammadpiash' },
+    { platform: 'GitHub', url: 'https://github.com/piash-me' },
     { platform: 'WhatsApp', url: 'https://wa.me/966562677858' },
   ],
   experience: [
@@ -111,13 +112,10 @@ export const fallbackSiteSettings: SiteSettings = {
     ]},
   ],
   education: [
-    { title: 'Higher Secondary Certificate, Entrepreneurship Development', org: 'Islamia Technical And Business Management College', period: 'Jan 2013 – Dec 2014' },
+    { title: 'Studied Entrepreneurship Development', org: 'Islamia Technical And Business Management College', period: 'Jan 2013 – Dec 2014' },
   ],
   certifications: [
     'Microsoft Excel — Data Analysis with Excel Pivot Tables',
-    'Microsoft PowerPoint: School to Corporate — Basic to Advance',
-    'ChatGPT Artificial Intelligence',
-    'Google Bard',
     'Cyber Security (Honors: Cyber Security Expert)',
   ],
 };

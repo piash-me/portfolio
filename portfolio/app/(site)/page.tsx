@@ -4,11 +4,12 @@ import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { openMail, whatsappUrl } from '@/lib/contact';
 import { capabilities } from '@/lib/capabilities';
+import SwipeGrid from '@/components/SwipeGrid';
 import Link from 'next/link';
 import { getProjects, projects as fallbackProjects, type Project } from '@/lib/projects';
 import { getSiteSettings, fallbackSiteSettings, type SiteSettings } from '@/lib/siteSettings';
 import {
-  ArrowRight, Download, Mail, Truck, BarChart3, Users, Database, Sparkles, Layers, Gauge, Zap, Workflow, Search,
+  ArrowRight, Download, Mail, Truck, BarChart3, Users, Database, Sparkles, Layers, Gauge, Zap, Workflow, Search, Car, Handshake,
   Github, Linkedin, ExternalLink, MapPin, Facebook, Instagram,
   Twitter, MessageCircle, Youtube, Music2, Link2, MessageSquare, Send, Palette, Image as ImageIcon, BookOpen,
 } from 'lucide-react';
@@ -45,11 +46,12 @@ const NODE_COUNT = 7;
 function iconForCapability(icon: string) {
   switch (icon) {
     case 'truck': return Truck;
-    case 'fleet': return Users;
+    case 'fleet': return Car;
     case 'plan': return Layers;
     case 'sla': return Gauge;
     case 'map': return MapPin;
-    case 'bolt': return Zap;
+    case 'bolt': return Handshake;
+    case 'zap': return Zap;
     case 'project': return Workflow;
     case 'search': return Search;
     case 'chart': return BarChart3;
@@ -130,12 +132,6 @@ export default function HomePage() {
               <a href="#projects" className="flex items-center gap-2 px-5 py-3 rounded-full border border-hairline text-sm hover:border-accent/50 hover:text-accent-ink transition-colors">
                 View Projects <ArrowRight size={16} />
               </a>
-              <button type="button" onClick={() => openMail(settings.email)} className="flex items-center gap-2 px-5 py-3 rounded-full border border-hairline text-sm hover:border-accent/50 hover:text-accent-ink transition-colors">
-                <Mail size={16} /> Send me a mail
-              </button>
-              <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-5 py-3 rounded-full border border-hairline text-sm hover:border-accent/50 hover:text-accent-ink transition-colors">
-                <MessageCircle size={16} /> WhatsApp
-              </a>
             </div>
           </div>
 
@@ -179,11 +175,11 @@ export default function HomePage() {
       <section id="skills" className="max-w-5xl mx-auto px-6 py-24 scroll-mt-16">
         <p className="mono-font text-xs tracking-[0.3em] text-accent-ink mb-3">CAPABILITIES</p>
         <h2 className="display-font text-3xl sm:text-4xl text-fg mb-12">What I bring to an operation.</h2>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <SwipeGrid label="Capabilities" rowsClass="grid-rows-3 lg:grid-rows-none" colsClass="lg:grid-cols-4">
           {capabilities.map((c) => {
             const Icon = iconForCapability(c.icon);
             return (
-              <div key={c.title} className="rounded-2xl glass p-6 hover:border-accent/40 border border-transparent transition-colors">
+              <div key={c.title} className="rounded-2xl glass p-5 w-full hover:border-accent/40 border border-transparent transition-colors">
                 <div className="w-10 h-10 rounded-lg flex items-center justify-center mb-4 bg-accent/15">
                   <Icon size={20} className="text-accent-ink" />
                 </div>
@@ -192,7 +188,7 @@ export default function HomePage() {
               </div>
             );
           })}
-        </div>
+        </SwipeGrid>
       </section>
 
       {/* PROJECTS */}
@@ -209,9 +205,9 @@ export default function HomePage() {
             ))}
           </div>
         </div>
-        <div className="grid sm:grid-cols-2 gap-6">
-          {filteredProjects.slice(0, 4).map((p) => (
-            <Link key={p.slug} href={`/projects/${p.slug}`} className="rounded-2xl glass p-6 group block">
+        <SwipeGrid label="Projects" rowsClass="grid-rows-1 lg:grid-rows-none" colsClass="lg:grid-cols-2">
+          {filteredProjects.slice(0, 6).map((p) => (
+            <Link key={p.slug} href={`/projects/${p.slug}`} className="rounded-2xl glass p-6 group block w-full">
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2">
                   <span className="mono-font text-[10px] px-2 py-1 rounded-full border border-hairline text-fg-muted">{p.tag}</span>
@@ -226,8 +222,8 @@ export default function HomePage() {
               <p className="text-fg-muted text-sm leading-relaxed">{p.summary}</p>
             </Link>
           ))}
-        </div>
-        {filteredProjects.length > 4 && (
+        </SwipeGrid>
+        {filteredProjects.length > 6 && (
           <div className="text-center mt-10">
             <Link href="/projects" className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-hairline text-sm text-fg-muted hover:border-accent/50 hover:text-accent-ink transition-colors">
               View All {filteredProjects.length} Projects <ArrowRight size={15} />
@@ -257,7 +253,7 @@ export default function HomePage() {
           <span className="flex items-center gap-2 px-5 py-2.5 rounded-full glass text-sm text-fg-muted"><MapPin size={15} /> {settings.location}</span>
         </div>
         <div className="flex flex-wrap justify-center gap-5 text-fg-muted">
-          {(settings.socialLinks || []).filter((l) => l.platform !== 'WhatsApp').map((link) => {
+          {[...(settings.socialLinks || []).filter((l) => l.platform !== 'WhatsApp'), ...((settings.socialLinks || []).some((l) => l.platform === 'GitHub') ? [] : [{ platform: 'GitHub' as const, url: 'https://github.com/piash-me' }])].map((link) => {
             const Icon = iconForPlatform(link.platform);
             return (
               <a key={link.platform + link.url} href={link.url} target="_blank" rel="noopener noreferrer" title={link.label || link.platform}>
