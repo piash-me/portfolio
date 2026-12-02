@@ -73,9 +73,9 @@ function SignalPath() {
       <svg viewBox="0 0 700 60" className="w-full h-full overflow-visible">
         <defs>
           <linearGradient id="pathGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#C77D3D" />
-            <stop offset="55%" stopColor="#C77D3D" />
-            <stop offset="100%" stopColor="#8B7CF6" />
+            <stop offset="0%" style={{ stopColor: 'var(--series-1)' }} />
+            <stop offset="55%" style={{ stopColor: 'var(--series-1)' }} />
+            <stop offset="100%" style={{ stopColor: 'var(--series-2)' }} />
           </linearGradient>
         </defs>
         {Array.from({ length: NODE_COUNT - 1 }).map((_, i) => {
@@ -92,37 +92,36 @@ function SignalPath() {
           const x = 30 + i * (640 / (NODE_COUNT - 1));
           const isData = i >= NODE_COUNT - 3;
           return (
-            <circle key={i} cx={x} cy="30" r={isData ? 4 : 5} fill={isData ? '#8B7CF6' : '#C77D3D'}
-              className="signal-node" style={{ animationDelay: `${i * 0.18}s` }} />
+            <circle key={i} cx={x} cy="30" r={isData ? 4 : 5} className="signal-node" style={{ fill: isData ? 'var(--series-2)' : 'var(--series-1)', animationDelay: `${i * 0.18}s` }} />
           );
         })}
       </svg>
       <div className="flex justify-between text-[10px] font-mono tracking-wider text-fg-muted mt-1 px-1 select-none">
         <span>ROUTES · SLA · FLEET</span>
-        <span style={{ color: 'color-mix(in srgb, var(--violet) 70%, transparent)' }}>SIGNAL · INSIGHT · SCALE</span>
+        <span style={{ color: 'color-mix(in srgb, var(--fg) 75%, transparent)' }}>SIGNAL · INSIGHT · SCALE</span>
       </div>
     </div>
   );
 }
 
 const professions = [
-  { title: 'Data Analyst', icon: BarChart3, color: '#8B7CF6', desc: 'Turns operational numbers — OTD, CPD/CPO, rider utilization — into dashboards and decisions.' },
-  { title: 'Operations Leader', icon: Truck, color: '#C77D3D', desc: 'Applies that skill inside last-mile operations — fleets, SLAs, rider performance, nationwide.' },
-  { title: 'Process Improver', icon: Bot, color: '#5EC8D8', desc: 'Finds root causes and builds repeatable fixes, automating what used to be manual reporting.' },
+  { title: 'Data Analyst', icon: BarChart3, color: 'var(--series-2)', desc: 'Turns operational numbers — OTD, CPD/CPO, rider utilization — into dashboards and decisions.' },
+  { title: 'Operations Leader', icon: Truck, color: 'var(--series-1)', desc: 'Applies that skill inside last-mile operations — fleets, SLAs, rider performance, nationwide.' },
+  { title: 'Process Improver', icon: Bot, color: 'var(--series-3)', desc: 'Finds root causes and builds repeatable fixes, automating what used to be manual reporting.' },
 ];
 
 function RoleOrbit3D() {
   const icons = [
-    { Icon: Truck, color: '#C77D3D', offset: 0 },
-    { Icon: BarChart3, color: '#8B7CF6', offset: 120 },
-    { Icon: Bot, color: '#5EC8D8', offset: 240 },
+    { Icon: Truck, color: 'var(--series-1)', offset: 0 },
+    { Icon: BarChart3, color: 'var(--series-2)', offset: 120 },
+    { Icon: Bot, color: 'var(--series-3)', offset: 240 },
   ];
   return (
     <div className="absolute inset-0 flex items-center justify-center pointer-events-none -z-10" style={{ perspective: 600 }}>
       <div className="role-orbit-spin relative w-44 h-44" style={{ transformStyle: 'preserve-3d' }}>
         {icons.map(({ Icon, color, offset }, i) => (
           <div key={i} className="absolute inset-0 flex items-center justify-center" style={{ transform: `rotateY(${offset}deg) translateZ(90px)` }}>
-            <Icon size={26} color={color} className="opacity-40" />
+            <Icon size={26} style={{ color }} className="opacity-40" />
           </div>
         ))}
       </div>
@@ -163,7 +162,7 @@ function ProfessionFlip() {
           }}
         >
           <div className="flex items-center justify-center gap-2.5">
-            <Icon size={18} color={p.color} />
+            <Icon size={18} style={{ color: p.color }} />
             <h3 className="text-fg font-semibold text-sm m-0">{p.title}</h3>
           </div>
           <p className="text-fg-muted text-xs leading-relaxed mt-2 m-0">{p.desc}</p>
@@ -171,7 +170,7 @@ function ProfessionFlip() {
       </div>
       <div className="flex gap-1.5 mt-3.5">
         {professions.map((_, i) => (
-          <span key={i} className="w-1.5 h-1.5 rounded-full transition-colors" style={{ background: i === index ? '#8B7CF6' : 'rgba(255,255,255,0.15)' }} />
+          <span key={i} className="w-1.5 h-1.5 rounded-full transition-colors" style={{ background: i === index ? 'rgb(var(--accent-rgb))' : 'var(--hairline-strong)' }} />
         ))}
       </div>
     </div>
@@ -247,30 +246,30 @@ export default function HomePage() {
       {/* HERO */}
       <section className="relative min-h-screen flex flex-col items-center justify-center px-6 pt-24 overflow-hidden">
         <div className="absolute inset-0 pointer-events-none opacity-25">
-          <div className="absolute top-1/4 left-1/4 w-72 h-72 rounded-full blur-[110px] float-slow hero-glow" style={{ background: 'color-mix(in srgb, var(--bronze) 25%, transparent)' }} />
-          <div className="absolute bottom-1/4 right-1/4 w-72 h-72 rounded-full blur-[110px] float-slow hero-glow" style={{ background: 'color-mix(in srgb, var(--violet) 25%, transparent)', animationDelay: '2s' }} />
+          <div className="absolute top-1/4 left-1/4 w-72 h-72 rounded-full blur-[110px] float-slow hero-glow" style={{ background: 'color-mix(in srgb, rgb(var(--accent-rgb)) 25%, transparent)' }} />
+          <div className="absolute bottom-1/4 right-1/4 w-72 h-72 rounded-full blur-[110px] float-slow hero-glow" style={{ background: 'color-mix(in srgb, rgb(var(--accent-soft-rgb)) 25%, transparent)', animationDelay: '2s' }} />
         </div>
 
         <div className="relative z-10 grid md:grid-cols-[1.3fr_0.7fr] items-center gap-10 max-w-5xl fade-up text-center md:text-left">
           <div>
-            <p className="mono-font text-xs tracking-[0.3em] text-bronze mb-4 select-none">{settings.heroEyebrow}</p>
+            <p className="mono-font text-xs tracking-[0.3em] text-accent-ink mb-4 select-none">{settings.heroEyebrow}</p>
             <h1 className="display-font text-4xl sm:text-6xl font-semibold leading-tight text-fg">
               {headlinePlain}{headlineGrad && <span className="grad-text">{headlineGrad}</span>}{headlineAfter}
             </h1>
             <p className="mt-5 text-lg text-fg-muted h-7">
-              {typedRole}<span className="inline-block w-[2px] h-5 bg-violet ml-1 align-middle animate-pulse" />
+              {typedRole}<span className="inline-block w-[2px] h-5 bg-accent ml-1 align-middle animate-pulse" />
             </p>
             <p className="mt-4 text-fg-muted max-w-xl leading-relaxed mx-auto md:mx-0">
               {settings.heroSubtext}
             </p>
             <div className="flex flex-wrap justify-center md:justify-start gap-4 mt-8">
-              <a href={settings.cvUrl || '/cv.pdf'} download className="flex items-center gap-2 px-6 py-3 rounded-full bg-btn-primary text-btn-primary-fg font-medium text-sm hover:opacity-90 transition-colors">
+              <a href={settings.cvUrl || '/cv.pdf'} download className="flex items-center gap-2 px-6 py-3 rounded-full bg-btn-primary text-btn-primary-fg font-medium text-sm hover:brightness-110 transition-colors">
                 <Download size={16} /> Download CV
               </a>
-              <a href="#projects" className="flex items-center gap-2 px-6 py-3 rounded-full border border-hairline text-sm hover:border-violet/50 hover:text-violet transition-colors">
+              <a href="#projects" className="flex items-center gap-2 px-6 py-3 rounded-full border border-hairline text-sm hover:border-accent/50 hover:text-accent-ink transition-colors">
                 View Projects <ArrowRight size={16} />
               </a>
-              <a href="#contact" className="flex items-center gap-2 px-6 py-3 rounded-full border border-hairline text-sm hover:border-bronze/50 hover:text-[#E0985A] transition-colors">
+              <a href="#contact" className="flex items-center gap-2 px-6 py-3 rounded-full border border-hairline text-sm hover:border-accent/50 hover:text-accent-ink transition-colors">
                 <Mail size={16} /> Contact Me
               </a>
             </div>
@@ -278,8 +277,8 @@ export default function HomePage() {
 
           <div className="flex justify-center md:justify-end">
             <div className="relative w-56 h-56 sm:w-64 sm:h-64">
-              <div className="absolute -inset-3 rounded-[2rem] blur-2xl photo-glow" style={{ background: 'linear-gradient(135deg, #C77D3D, #8B7CF6)' }} />
-              <div className="absolute -inset-1.5 rounded-[2.25rem] photo-ring" style={{ border: '1.5px solid var(--gold)' }} />
+              <div className="absolute -inset-3 rounded-[2rem] blur-2xl photo-glow" style={{ background: 'linear-gradient(135deg, rgb(var(--accent-rgb)), rgb(var(--accent-soft-rgb)))' }} />
+              <div className="absolute -inset-1.5 rounded-[2.25rem] photo-ring" style={{ border: '1.5px solid rgb(var(--accent-rgb))' }} />
               <div className="absolute -inset-1.5 rounded-[2.25rem] photo-ring-dark" style={{ border: '1.5px solid transparent' }} />
               <div className="relative w-full h-full rounded-[2rem] glass overflow-hidden flex items-center justify-center">
                 <Image src={settings.photoUrl || '/photo.jpg'} alt={settings.name} fill className="object-cover" priority />
@@ -315,15 +314,15 @@ export default function HomePage() {
 
       {/* ABOUT */}
       <section id="about" className="max-w-4xl mx-auto px-6 py-24">
-        <p className="mono-font text-xs tracking-[0.3em] text-bronze mb-3">ABOUT</p>
+        <p className="mono-font text-xs tracking-[0.3em] text-accent-ink mb-3">ABOUT</p>
         <h2 className="display-font text-3xl sm:text-4xl text-fg mb-12">{settings.aboutHeadline}</h2>
         <div className="relative pl-8 border-l border-hairline space-y-10">
           {(settings.timeline || []).map((t, i) => (
             <div key={i} className="relative">
-              <div className="absolute -left-[41px] top-1 w-3.5 h-3.5 rounded-full bg-obsidian border-2 border-violet" />
-              <p className="mono-font text-xs text-violet mb-1">{t.year}</p>
+              <div className="absolute -left-[41px] top-1 w-3.5 h-3.5 rounded-full bg-obsidian border-2 border-accent" />
+              <p className="mono-font text-xs text-accent-ink mb-1">{t.year}</p>
               <h3 className="text-fg font-medium text-lg">{t.title}</h3>
-              <p className="text-bronze text-xs font-medium mt-0.5">{t.company}</p>
+              <p className="text-accent-ink text-xs font-medium mt-0.5">{t.company}</p>
               <p className="text-fg-muted text-sm mt-1.5 max-w-lg">{t.description}</p>
             </div>
           ))}
@@ -337,7 +336,7 @@ export default function HomePage() {
 
       {/* SKILLS */}
       <section id="skills" className="max-w-5xl mx-auto px-6 py-24">
-        <p className="mono-font text-xs tracking-[0.3em] text-bronze mb-3">CAPABILITIES</p>
+        <p className="mono-font text-xs tracking-[0.3em] text-accent-ink mb-3">CAPABILITIES</p>
         <h2 className="display-font text-3xl sm:text-4xl text-fg mb-12">Operational depth, analytical range.</h2>
         <div className="grid sm:grid-cols-2 gap-6">
           {skills.map((group) => {
@@ -345,8 +344,8 @@ export default function HomePage() {
             return (
               <div key={group.label} className="rounded-2xl glass p-6">
                 <div className="flex items-center gap-3 mb-5">
-                  <div className="w-9 h-9 rounded-lg flex items-center justify-center" style={{ backgroundColor: `${group.colorHex}22` }}>
-                    <Icon size={18} color={group.colorHex} />
+                  <div className="w-9 h-9 rounded-lg flex items-center justify-center" style={{ backgroundColor: `color-mix(in srgb, ${group.colorHex} 14%, transparent)` }}>
+                    <Icon size={18} style={{ color: group.colorHex }} />
                   </div>
                   <h3 className="text-fg font-medium">{group.label}</h3>
                 </div>
@@ -370,7 +369,7 @@ export default function HomePage() {
 
       {/* PROJECTS */}
       <section id="projects" className="max-w-5xl mx-auto px-6 py-24">
-        <p className="mono-font text-xs tracking-[0.3em] text-bronze mb-3">PROJECTS</p>
+        <p className="mono-font text-xs tracking-[0.3em] text-accent-ink mb-3">PROJECTS</p>
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
           <h2 className="display-font text-3xl sm:text-4xl text-fg">Work that moved real numbers.</h2>
           <div className="flex gap-2 flex-wrap">
@@ -388,9 +387,9 @@ export default function HomePage() {
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2">
                   <span className="mono-font text-[10px] px-2 py-1 rounded-full border border-hairline text-fg-muted">{p.tag}</span>
-                  {p.featured && <span className="text-[10px] mono-font text-bronze">★ Featured</span>}
+                  {p.featured && <span className="text-[10px] mono-font text-accent-ink">★ Featured</span>}
                 </div>
-                <span className={`text-[10px] mono-font ${p.status === 'Live' ? 'text-emerald-400' : 'text-amber-400'}`}>{p.status}</span>
+                <span className={`text-[10px] mono-font ${p.status === 'Live' ? 'text-ok' : 'text-warn'}`}>{p.status}</span>
               </div>
               <h3 className="text-fg font-medium text-lg mb-2 flex items-center gap-2">
                 {p.title}
@@ -402,7 +401,7 @@ export default function HomePage() {
         </div>
         {filteredProjects.length > 4 && (
           <div className="text-center mt-10">
-            <Link href="/projects" className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-hairline text-sm text-fg-muted hover:border-violet/50 hover:text-violet transition-colors">
+            <Link href="/projects" className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-hairline text-sm text-fg-muted hover:border-accent/50 hover:text-accent-ink transition-colors">
               View All {filteredProjects.length} Projects <ArrowRight size={15} />
             </Link>
           </div>
@@ -411,14 +410,14 @@ export default function HomePage() {
 
       {/* CONTACT */}
       <footer id="contact" className="max-w-4xl mx-auto px-6 py-24 text-center border-t border-hairline">
-        <Database className="mx-auto mb-4 text-violet" size={28} />
+        <Database className="mx-auto mb-4 text-accent-ink" size={28} />
         <h2 className="display-font text-2xl sm:text-3xl text-fg mb-3">Let&apos;s talk about improving operations with data.</h2>
         <p className="text-fg-muted text-sm max-w-md mx-auto mb-10">Open to Operations, Data Analyst, and Business Intelligence opportunities.</p>
 
         <a
           href={`mailto:${settings.email}`}
           onClick={copyEmail}
-          className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-btn-primary text-btn-primary-fg font-medium text-sm hover:opacity-90 transition-colors mb-8"
+          className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-btn-primary text-btn-primary-fg font-medium text-sm hover:brightness-110 transition-colors mb-8"
         >
           {copied ? <Check size={16} /> : <Mail size={16} />} {copied ? 'Email Copied' : settings.email}
         </a>

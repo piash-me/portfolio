@@ -4,48 +4,80 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Light theme (new default) — warm off-white, not stark white, so it still pairs well with bronze/violet */
+/*
+  Theme: two colors — signal orange + charcoal — in a light and a dark mode.
+  Every value below was contrast-checked against WCAG AA (4.5:1 for text,
+  3:1 for graphics). The brand orange itself (#FF6D00) fails as text on white
+  (2.8:1), so light mode uses two oranges: a fill orange for buttons/graphics
+  and a deeper --accent-ink for any orange *text*. Text on orange fills is
+  charcoal, not white, for the same reason (6.2:1 vs 2.8:1).
+  Accent colors are stored as RGB channels so Tailwind's /50-style opacity
+  modifiers (hover:border-accent/50) actually work.
+*/
+
+/* Light theme (default) — white and charcoal, orange for emphasis */
 :root {
-  --bg: #F4EEE1;
-  --bg-elevated: #FFFFFF;
-  --fg: #1A1510;
-  --fg-muted: #57503F;
-  --fg-faint: #857C68;
-  --glass-bg: rgba(166, 128, 46, 0.06);
-  --glass-bg-hover: rgba(166, 128, 46, 0.09);
-  --hairline: rgba(26, 21, 16, 0.14);
-  --hairline-strong: rgba(26, 21, 16, 0.32);
-  --bronze: #8B5E22;
-  --violet: #5B3FC4;
-  --cyan: #0D7A8A;
-  --gold: #A6802E;
-  --pink: #A83E6E;
-  --scrollbar: #DAD6CE;
-  --btn-primary-bg: #1A1510;
-  --btn-primary-fg: #F4EEE1;
-  --nav-bg: rgba(244, 238, 225, 0.85);
+  color-scheme: light;
+  --bg: #FFFFFF;
+  --bg-elevated: #F5F5F4;
+  --fg: #1A1A1A;
+  --fg-muted: #4A4A4A;
+  --fg-faint: #6B6B6B;
+  --glass-bg: rgba(26, 26, 26, 0.035);
+  --glass-bg-hover: rgba(26, 26, 26, 0.06);
+  --hairline: rgba(26, 26, 26, 0.12);
+  --hairline-strong: rgba(26, 26, 26, 0.3);
+
+  --accent-rgb: 242 98 0;          /* #F26200 — fills, borders, graphics */
+  --accent-soft-rgb: 255 146 72;   /* #FF9248 — gradient partner, decorative only */
+  --accent-ink: #C2410C;           /* orange text on white — 5.2:1 */
+
+  /* Data-series tones (skill categories, roles): orange + neutrals, all >= 3:1 */
+  --series-1: #F26200;
+  --series-2: #1A1A1A;
+  --series-3: #C2410C;
+  --series-4: #6B6B6B;
+
+  --ok: #15803D;
+  --warn: #A16207;
+  --bad: #B91C1C;
+
+  --scrollbar: #D4D4D4;
+  --btn-primary-bg: #F26200;
+  --btn-primary-fg: #1A1A1A;
+  --nav-bg: rgba(255, 255, 255, 0.85);
 }
 
-/* Dark theme — the original design, unchanged in every value */
+/* Dark theme — charcoal and white, orange for emphasis */
 [data-theme='dark'] {
-  --bg: #08090B;
-  --bg-elevated: #101114;
-  --fg: #F5F5F7;
-  --fg-muted: #B8BCC4;
-  --fg-faint: #9A9EA8;
-  --glass-bg: rgba(255, 255, 255, 0.03);
-  --glass-bg-hover: rgba(255, 255, 255, 0.045);
-  --hairline: rgba(255, 255, 255, 0.09);
-  --hairline-strong: rgba(255, 255, 255, 0.2);
-  --bronze: #C77D3D;
-  --violet: #8B7CF6;
-  --cyan: #5EC8D8;
-  --gold: #D4AF6A;
-  --pink: #D89EC7;
-  --scrollbar: #1c1d21;
-  --btn-primary-bg: #FFFFFF;
-  --btn-primary-fg: #0A0A0A;
-  --nav-bg: rgba(8, 9, 11, 0.85);
+  color-scheme: dark;
+  --bg: #1C1C1C;
+  --bg-elevated: #262626;
+  --fg: #F5F5F5;
+  --fg-muted: #B8B8B8;
+  --fg-faint: #9A9A9A;
+  --glass-bg: rgba(255, 255, 255, 0.04);
+  --glass-bg-hover: rgba(255, 255, 255, 0.065);
+  --hairline: rgba(255, 255, 255, 0.1);
+  --hairline-strong: rgba(255, 255, 255, 0.22);
+
+  --accent-rgb: 255 109 0;         /* #FF6D00 */
+  --accent-soft-rgb: 255 171 107;  /* #FFAB6B */
+  --accent-ink: #FF6D00;           /* orange text on charcoal — 6.0:1 */
+
+  --series-1: #FF6D00;
+  --series-2: #F5F5F5;
+  --series-3: #FFAB6B;
+  --series-4: #9A9A9A;
+
+  --ok: #4ADE80;
+  --warn: #FBBF24;
+  --bad: #F87171;
+
+  --scrollbar: #333333;
+  --btn-primary-bg: #FF6D00;
+  --btn-primary-fg: #1A1A1A;
+  --nav-bg: rgba(28, 28, 28, 0.85);
 }
 
 html {
@@ -56,6 +88,18 @@ body {
   background-color: var(--bg);
   color: var(--fg);
   transition: background-color 0.25s ease, color 0.25s ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2 { text-wrap: balance; }
+
+::selection { background: rgb(var(--accent-rgb) / 0.3); color: var(--fg); }
+
+/* Visible keyboard focus on every interactive element (previously none) */
+:focus-visible {
+  outline: 2px solid rgb(var(--accent-rgb));
+  outline-offset: 3px;
 }
 
 @keyframes fadeUp {
@@ -86,7 +130,7 @@ body {
 .float-slow { animation: floatSlow 6s ease-in-out infinite; }
 
 .grad-text {
-  background: linear-gradient(100deg, var(--bronze) 0%, var(--gold) 35%, var(--violet) 65%, var(--bronze) 100%);
+  background: linear-gradient(100deg, rgb(var(--accent-rgb)) 0%, rgb(var(--accent-soft-rgb)) 50%, rgb(var(--accent-rgb)) 100%);
   background-size: 300% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -94,8 +138,9 @@ body {
   color: transparent;
   animation: gradientShift 9s ease-in-out infinite;
 }
+/* Light mode: every stop must stay >= 4.5:1 on white, so the gradient stays in the deep-orange range */
 [data-theme='light'] .grad-text {
-  background-image: linear-gradient(100deg, #6E4A1A 0%, var(--gold) 30%, #C9A24B 50%, var(--gold) 70%, #6E4A1A 100%);
+  background-image: linear-gradient(100deg, #9A3412 0%, #C2410C 50%, #9A3412 100%);
   background-size: 300% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -148,7 +193,7 @@ body {
 [data-theme='light'] .photo-glow { opacity: 0; }
 .photo-ring { opacity: 0; }
 [data-theme='light'] .photo-ring { opacity: 0.6; }
-.photo-ring-dark { opacity: 0.7; border-image: linear-gradient(135deg, var(--bronze), var(--violet)) 1; }
+.photo-ring-dark { opacity: 0.7; border-image: linear-gradient(135deg, rgb(var(--accent-rgb)), rgb(var(--accent-soft-rgb))) 1; }
 [data-theme='light'] .photo-ring-dark { opacity: 0; }
 
 ::-webkit-scrollbar { width: 8px; }

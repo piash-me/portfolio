@@ -37,7 +37,7 @@ export default async function ProjectDetailPage({ params }: { params: { slug: st
 
         <div className="flex items-center gap-3 mb-4">
           <span className="mono-font text-[10px] px-2 py-1 rounded-full border border-hairline text-fg-muted">{project.tag}</span>
-          <span className={`text-[10px] mono-font ${project.status === 'Live' ? 'text-emerald-400' : 'text-amber-400'}`}>{project.status}</span>
+          <span className={`text-[10px] mono-font ${project.status === 'Live' ? 'text-ok' : 'text-warn'}`}>{project.status}</span>
           <span className="text-[11px] text-fg-muted flex items-center gap-1 ml-auto"><Calendar size={12} /> {new Date(project.date).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}</span>
         </div>
 
@@ -50,7 +50,7 @@ export default async function ProjectDetailPage({ params }: { params: { slug: st
             if (!target.skipsWriteup) return null;
             const linkProps = { href: target.href, ...(target.skipsWriteup ? { target: '_blank', rel: target.external ? 'noopener noreferrer' : undefined } : {}) };
             return (
-              <Link {...linkProps} className="text-xs px-3.5 py-1.5 rounded-full bg-btn-primary text-btn-primary-fg font-medium flex items-center gap-1.5 hover:opacity-90 transition-opacity">
+              <Link {...linkProps} className="text-xs px-3.5 py-1.5 rounded-full bg-btn-primary text-btn-primary-fg font-medium flex items-center gap-1.5 hover:brightness-110 transition-opacity">
                 <ExternalLink size={13} /> Try it Live
               </Link>
             );
@@ -72,15 +72,15 @@ export default async function ProjectDetailPage({ params }: { params: { slug: st
 
         <div className="space-y-10">
           <section>
-            <p className="mono-font text-xs tracking-[0.3em] text-bronze mb-3">THE PROBLEM</p>
+            <p className="mono-font text-xs tracking-[0.3em] text-accent-ink mb-3">THE PROBLEM</p>
             <p className="text-fg-muted leading-relaxed">{project.problem}</p>
           </section>
           <section>
-            <p className="mono-font text-xs tracking-[0.3em] text-violet mb-3">THE SOLUTION</p>
+            <p className="mono-font text-xs tracking-[0.3em] text-accent-ink mb-3">THE SOLUTION</p>
             <p className="text-fg-muted leading-relaxed">{project.solution}</p>
           </section>
           <section>
-            <p className="mono-font text-xs tracking-[0.3em] text-cyan mb-3">THE IMPACT</p>
+            <p className="mono-font text-xs tracking-[0.3em] text-accent-ink mb-3">THE IMPACT</p>
             <p className="text-fg-muted leading-relaxed">{project.impact}</p>
           </section>
 
@@ -96,7 +96,7 @@ export default async function ProjectDetailPage({ params }: { params: { slug: st
           {project.toolType === 'External Link' && project.embedUrl && (
             <section className="glass rounded-2xl p-6 text-center">
               <p className="text-fg-muted text-sm mb-4">This runs as a notebook and can&apos;t be embedded directly — open it to try it yourself.</p>
-              <a href={project.embedUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-btn-primary text-btn-primary-fg font-medium text-sm hover:opacity-90 transition-colors">
+              <a href={project.embedUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-btn-primary text-btn-primary-fg font-medium text-sm hover:brightness-110 transition-colors">
                 <ExternalLink size={15} /> Open Notebook
               </a>
             </section>
@@ -105,7 +105,7 @@ export default async function ProjectDetailPage({ params }: { params: { slug: st
           {project.toolType === 'API-backed Tool' && project.liveToolPath && (
             <section className="glass rounded-2xl p-6 text-center">
               <p className="text-fg-muted text-sm mb-4">This tool runs directly on this site.</p>
-              <Link href={project.liveToolPath} className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-btn-primary text-btn-primary-fg font-medium text-sm hover:opacity-90 transition-colors">
+              <Link href={project.liveToolPath} className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-btn-primary text-btn-primary-fg font-medium text-sm hover:brightness-110 transition-colors">
                 <ExternalLink size={15} /> Try the Tool
               </Link>
             </section>

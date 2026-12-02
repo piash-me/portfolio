@@ -5,10 +5,10 @@ import { Download, Eye, Briefcase, GraduationCap, Award, Truck, BarChart3, Bot, 
 import { getSiteSettings, fallbackSiteSettings, type SiteSettings } from '@/lib/siteSettings';
 
 const skillPreview = [
-  { label: 'Operations', icon: Truck, color: 'var(--bronze)' },
-  { label: 'Analytics & BI', icon: BarChart3, color: 'var(--violet)' },
-  { label: 'Automation & AI', icon: Bot, color: 'var(--cyan)' },
-  { label: 'Leadership', icon: Users, color: 'var(--pink)' },
+  { label: 'Operations', icon: Truck, color: 'var(--series-1)' },
+  { label: 'Analytics & BI', icon: BarChart3, color: 'var(--series-2)' },
+  { label: 'Automation & AI', icon: Bot, color: 'var(--series-3)' },
+  { label: 'Leadership', icon: Users, color: 'var(--series-4)' },
 ];
 
 export default function ResumePage() {
@@ -24,17 +24,17 @@ export default function ResumePage() {
       <div className="max-w-4xl mx-auto px-6 py-16">
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-16">
           <div>
-            <p className="mono-font text-xs tracking-[0.3em] text-bronze mb-3">RESUME</p>
+            <p className="mono-font text-xs tracking-[0.3em] text-accent-ink mb-3">RESUME</p>
             <h1 className="display-font text-3xl sm:text-4xl text-fg mb-2">{settings.name}</h1>
             <p className="text-fg-muted text-sm max-w-md leading-relaxed">{settings.currentTitle}</p>
-            <p className="text-bronze text-xs font-medium mt-2">{settings.company}</p>
+            <p className="text-accent-ink text-xs font-medium mt-2">{settings.company}</p>
             <p className="mono-font text-xs text-fg-muted mt-3">Version 3 · Updated July 2026</p>
           </div>
           <div className="flex gap-3">
             <button onClick={() => setPreviewOpen(true)} className="flex items-center gap-2 px-5 py-2.5 rounded-full glass text-sm text-fg-muted hover:text-fg transition-colors">
               <Eye size={15} /> Preview
             </button>
-            <a href={settings.cvUrl || '/cv.pdf'} download className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-btn-primary text-btn-primary-fg font-medium text-sm hover:opacity-90 transition-colors">
+            <a href={settings.cvUrl || '/cv.pdf'} download className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-btn-primary text-btn-primary-fg font-medium text-sm hover:brightness-110 transition-colors">
               <Download size={15} /> Download CV
             </a>
           </div>
@@ -45,7 +45,7 @@ export default function ResumePage() {
             const Icon = s.icon;
             return (
               <div key={s.label} className="glass rounded-xl p-4 text-center">
-                <Icon size={18} color={s.color} className="mx-auto mb-2" />
+                <Icon size={18} style={{ color: s.color }} className="mx-auto mb-2" />
                 <p className="text-xs text-fg-muted">{s.label}</p>
               </div>
             );
@@ -54,13 +54,13 @@ export default function ResumePage() {
 
         <section className="mb-16">
           <div className="flex items-center gap-2 mb-8">
-            <Briefcase size={16} className="text-bronze" />
+            <Briefcase size={16} className="text-accent-ink" />
             <h2 className="display-font text-xl text-fg">Experience</h2>
           </div>
           <div className="space-y-8 border-l border-hairline pl-6">
             {(settings.experience || []).map((e) => (
               <div key={e.role} className="relative">
-                <div className="absolute -left-[29px] top-1 w-2.5 h-2.5 rounded-full bg-obsidian border-2 border-bronze" />
+                <div className="absolute -left-[29px] top-1 w-2.5 h-2.5 rounded-full bg-obsidian border-2 border-accent" />
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h3 className="text-fg font-medium">{e.role}</h3>
                   <span className="mono-font text-xs text-fg-muted">{e.period}</span>
@@ -69,7 +69,7 @@ export default function ResumePage() {
                 <ul className="space-y-1.5">
                   {e.points.map((p, i) => (
                     <li key={i} className="text-sm text-fg-muted leading-relaxed flex gap-2">
-                      <span className="text-bronze mt-1.5">›</span> {p}
+                      <span className="text-accent-ink mt-1.5">›</span> {p}
                     </li>
                   ))}
                 </ul>
@@ -80,7 +80,7 @@ export default function ResumePage() {
 
         <section className="mb-16">
           <div className="flex items-center gap-2 mb-8">
-            <GraduationCap size={16} className="text-violet" />
+            <GraduationCap size={16} className="text-accent-ink" />
             <h2 className="display-font text-xl text-fg">Learning &amp; Education</h2>
           </div>
           <div className="grid sm:grid-cols-2 gap-4">
@@ -88,7 +88,7 @@ export default function ResumePage() {
               <div key={ed.title} className="glass rounded-xl p-5">
                 <p className="text-fg text-sm font-medium">{ed.title}</p>
                 <p className="text-fg-muted text-xs mt-1">{ed.org}</p>
-                <p className="mono-font text-[10px] text-violet mt-2">{ed.period}</p>
+                <p className="mono-font text-[10px] text-accent-ink mt-2">{ed.period}</p>
               </div>
             ))}
           </div>
@@ -96,7 +96,7 @@ export default function ResumePage() {
 
         <section>
           <div className="flex items-center gap-2 mb-8">
-            <Award size={16} className="text-cyan" />
+            <Award size={16} className="text-accent-ink" />
             <h2 className="display-font text-xl text-fg">Certifications</h2>
           </div>
           <div className="flex flex-wrap gap-3">

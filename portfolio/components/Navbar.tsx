@@ -34,13 +34,13 @@ export default function Navbar({ name = 'Mohammad Piash' }: { name?: string }) {
   return (
     <>
       <div
-        className="fixed top-0 left-0 h-[2px] bg-gradient-to-r from-bronze to-violet z-50 transition-all duration-150"
+        className="fixed top-0 left-0 h-[2px] bg-gradient-to-r from-accent to-accent-soft z-50 transition-all duration-150"
         style={{ width: `${progress}%` }}
       />
       <nav className="fixed top-0 w-full z-40 backdrop-blur-md border-b border-hairline" style={{ background: 'var(--nav-bg)' }}>
         <div className="max-w-6xl mx-auto flex items-center justify-between px-6 py-4">
           <Link href="/" className="mono-font text-sm tracking-widest text-fg" onClick={closeMobile}>
-            {name.toUpperCase()}<span className="text-violet">.</span>
+            {name.toUpperCase()}<span className="text-accent-ink">.</span>
           </Link>
 
           {/* Desktop nav — unchanged */}
@@ -52,7 +52,7 @@ export default function Navbar({ name = 'Mohammad Piash' }: { name?: string }) {
             </div>
             <Link
               href="/resume"
-              className="text-sm px-4 py-2 rounded-full border border-hairline text-fg hover:border-violet/60 hover:text-violet transition-colors"
+              className="text-sm px-4 py-2 rounded-full border border-hairline text-fg hover:border-accent/60 hover:text-accent-ink transition-colors"
             >
               Resume
             </Link>
@@ -90,7 +90,7 @@ export default function Navbar({ name = 'Mohammad Piash' }: { name?: string }) {
               <Link
                 href="/resume"
                 onClick={closeMobile}
-                className="mt-3 text-center text-sm px-4 py-2.5 rounded-full border border-hairline text-fg hover:border-violet/60 hover:text-violet transition-colors"
+                className="mt-3 text-center text-sm px-4 py-2.5 rounded-full border border-hairline text-fg hover:border-accent/60 hover:text-accent-ink transition-colors"
               >
                 Resume
               </Link>
