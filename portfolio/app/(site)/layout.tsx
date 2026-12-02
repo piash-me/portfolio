@@ -3,7 +3,6 @@ import './globals.css';
 import Navbar from '@/components/Navbar';
 import { getSiteSettings } from '@/lib/siteSettings';
 
-export const revalidate = 60; // keeps the nav name in sync with Sanity within about a minute of any change
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://thepiash.com'),

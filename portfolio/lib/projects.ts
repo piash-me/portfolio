@@ -1,6 +1,4 @@
-// Shared project data — the `projects` array below is the fallback/example content.
-// getProjects() actually fetches live data from Sanity when NEXT_PUBLIC_SANITY_PROJECT_ID
-// is set, and falls back to this array otherwise (before setup, or if Sanity is unreachable).
+// Shared project data. Projects are Markdown files in content/projects (see the README there).
 
 export type Project = {
   slug: string;
@@ -20,7 +18,7 @@ export type Project = {
   // Colab notebook, or in-house tool actually gets shown on the project page.
   toolType?: 'Embedded App' | 'API-backed Tool' | 'External Link';
   embedUrl?: string;     // Power BI public embed URL, Streamlit app URL, etc. — renders in an iframe
-  toolFileUrl?: string;  // a self-contained HTML tool uploaded directly in Sanity — preferred over embedUrl when both exist
+  toolFileUrl?: string;  // a self-contained HTML tool in public/tools, preferred over embedUrl when both exist
   liveToolPath?: string; // internal path like /tools/sla-risk, for tools built directly into this site
   featured?: boolean; // featured projects sort to the top of the grid
 };
@@ -30,19 +28,8 @@ export type Project = {
 import generated from './projects.generated.json';
 export const projects: Project[] = generated as Project[];
 
-// Markdown projects plus anything added in Sanity (if configured).
 export async function getProjects(): Promise<Project[]> {
-  if (!process.env.NEXT_PUBLIC_SANITY_PROJECT_ID) return projects;
-  try {
-    const { sanityClient, PROJECTS_QUERY } = await import('./sanity');
-    const live = await sanityClient.fetch(PROJECTS_QUERY);
-    if (!Array.isArray(live) || live.length === 0) return projects;
-    // Markdown projects win over a Sanity entry with the same slug.
-    const fileSlugs = new Set(projects.map((p) => p.slug));
-    return [...projects, ...live.filter((p: Project) => !fileSlugs.has(p.slug))];
-  } catch {
-    return projects; // Sanity unreachable or misconfigured, never let the homepage break
-  }
+  return projects;
 }
 
 // Decides where clicking a project card should actually go.
@@ -52,7 +39,7 @@ export async function getProjects(): Promise<Project[]> {
 export function projectLinkTarget(p: Project): { href: string; external: boolean; skipsWriteup: boolean } {
   if (p.toolType === 'Embedded App' && (p.toolFileUrl || p.embedUrl)) {
     // Routes through /run/[slug] on your own domain so the address bar always shows
-    // thepiash.com, even though the actual file might be hosted on Sanity's CDN,
+    // thepiash.com, even though the actual file might be hosted elsewhere,
     // Streamlit, etc. underneath.
     return { href: `/run/${p.slug}`, external: false, skipsWriteup: true };
   }

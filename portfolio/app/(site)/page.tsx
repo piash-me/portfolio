@@ -41,8 +41,7 @@ function useTypingEffect(words: string[], typingSpeed = 55, pauseTime = 1400) {
 
 const NODE_COUNT = 7;
 
-// Skills come from Sanity without an icon field (component references can't be
-// stored in a CMS), so a category's display icon is inferred from its label.
+// Maps a capability's icon name to its icon component.
 function iconForCapability(icon: string) {
   switch (icon) {
     case 'truck': return Truck;
@@ -60,7 +59,7 @@ function iconForCapability(icon: string) {
   }
 }
 
-// Same idea for social links — the platform name picked in the admin panel maps to an icon.
+// Same idea for social links — the platform name maps to an icon.
 function iconForPlatform(platform: string) {
   switch (platform) {
     case 'LinkedIn': return Linkedin;
@@ -256,7 +255,7 @@ export default function HomePage() {
         </div>
 
         <p className="text-xs text-fg-faint">
-          Designed and built by me with Next.js, Tailwind, Sanity and Vercel.
+          Designed and built by me with Next.js, Tailwind and Vercel.
         </p>
       </footer>
     </main>

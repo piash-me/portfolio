@@ -4,7 +4,6 @@ import { ArrowLeft, Github, ExternalLink, Calendar } from 'lucide-react';
 import { getProjects, projectLinkTarget } from '@/lib/projects';
 import type { Metadata } from 'next';
 
-export const revalidate = 60; // re-checks Sanity for updates at most once a minute — new projects show up without a redeploy
 
 export async function generateStaticParams() {
   const projects = await getProjects();

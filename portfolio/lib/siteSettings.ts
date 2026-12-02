@@ -46,16 +46,12 @@ export type SiteSettings = {
   email: string;
   location: string;
   socialLinks: SocialLink[];
-  photoUrl?: string; // from Sanity Site Settings — falls back to /public/photo.jpg when not set
-  cvUrl?: string;    // from Sanity Site Settings — falls back to /public/cv.pdf when not set
   experience: ExperienceEntry[];
   education: EducationEntry[];
   certifications: string[];
 };
 
-// This is the actual current content of the site. Once real values are added in
-// Sanity's Site Settings document, getSiteSettings() returns those instead —
-// nothing here needs to change; it's purely the safety net.
+// Site content. Edit the values below and commit; the site rebuilds automatically.
 export const fallbackSiteSettings: SiteSettings = {
   name: 'Mohammad Piash',
   currentTitle: 'E-commerce Operations Team Leader | Last-Mile Delivery Operations | Operations Analytics | Process Optimization | Performance Improvement',
@@ -121,30 +117,5 @@ export const fallbackSiteSettings: SiteSettings = {
 };
 
 export async function getSiteSettings(): Promise<SiteSettings> {
-  if (!process.env.NEXT_PUBLIC_SANITY_PROJECT_ID) return fallbackSiteSettings;
-  try {
-    const { sanityClient, SITE_SETTINGS_QUERY } = await import('./sanity');
-    const live = await sanityClient.fetch(SITE_SETTINGS_QUERY);
-    if (!live) return fallbackSiteSettings;
-    // Merge so a partially-filled Sanity document doesn't blank out fields you haven't set yet.
-    // Important: a plain {...fallback, ...live} spread isn't enough — if an array field exists
-    // in Sanity but has zero items (e.g. Social Links with nothing added yet), Sanity returns an
-    // empty array, which would silently overwrite the fallback defaults with nothing. Each array
-    // field is checked individually here so that only genuinely-filled-in content overrides.
-    const nonEmpty = <T,>(val: T[] | undefined, fallback: T[]): T[] =>
-      Array.isArray(val) && val.length > 0 ? val : fallback;
-    return {
-      ...fallbackSiteSettings,
-      ...live,
-      roleTags: nonEmpty(live.roleTags, fallbackSiteSettings.roleTags),
-      timeline: nonEmpty(live.timeline, fallbackSiteSettings.timeline),
-      stats: nonEmpty(live.stats, fallbackSiteSettings.stats),
-      socialLinks: nonEmpty(live.socialLinks, fallbackSiteSettings.socialLinks),
-      experience: nonEmpty(live.experience, fallbackSiteSettings.experience),
-      education: nonEmpty(live.education, fallbackSiteSettings.education),
-      certifications: nonEmpty(live.certifications, fallbackSiteSettings.certifications),
-    };
-  } catch {
-    return fallbackSiteSettings;
-  }
+  return fallbackSiteSettings;
 }

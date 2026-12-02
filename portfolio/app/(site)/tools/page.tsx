@@ -15,7 +15,7 @@ function EmbeddedAppDemo() {
       </div>
       <p className="text-fg-muted text-sm mb-4">
         For tools with their own runtime — a Streamlit dashboard, a Power BI report, or a Hugging Face Space.
-        Host it externally, then paste the URL into the project&apos;s <code className="mono-font text-xs">embedUrl</code> field in Sanity.
+        Host it externally, then paste the URL into the project&apos;s <code className="mono-font text-xs">embedUrl</code> field in its Markdown file.
       </p>
       {embedUrl ? (
         <iframe src={embedUrl} className="w-full h-96 rounded-xl border border-hairline" title="Embedded tool" />
@@ -94,9 +94,9 @@ export default function ToolsPage() {
     <main className="min-h-screen pt-24 px-6 pb-20">
       <div className="max-w-3xl mx-auto">
         <p className="mono-font text-xs tracking-[0.3em] text-accent-ink mb-3">TOOLS</p>
-        <h1 className="display-font text-3xl sm:text-4xl text-fg mb-3">Two patterns, one project schema.</h1>
+        <h1 className="display-font text-3xl sm:text-4xl text-fg mb-3">Two patterns, one project template.</h1>
         <p className="text-fg-muted mb-10 max-w-xl">
-          This page is the template every future data/automation tool follows. Publish a new project in Sanity,
+          This page is the template every future data/automation tool follows. Add a new project file in the repo,
           set its tool type, and it slots in without touching code.
         </p>
         <div className="space-y-6">
