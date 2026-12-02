@@ -73,5 +73,23 @@
     ],
     "date": "2026-11-01",
     "featured": false
+  },
+  {
+    "slug": "demo-automation-example",
+    "title": "[DEMO] Automation Example",
+    "category": "Automation",
+    "tag": "Automation",
+    "status": "In Progress",
+    "summary": "Demo entry showing how an automation project looks on the site. Replace with your own.",
+    "problem": "Demo text. Describe the repeated manual task this automation removes.",
+    "solution": "Demo text. Describe what you automated and with which tools.",
+    "impact": "Demo text. Replace with your real result, using your own figures.",
+    "tools": [
+      "Python",
+      "Excel",
+      "Scheduled Reports"
+    ],
+    "date": "2026-10-20",
+    "featured": false
   }
 ]
