@@ -239,19 +239,8 @@ export default function HomePage() {
           Open to operations, planning, project and analytics opportunities.
         </p>
 
-        <div className="flex flex-col sm:flex-row justify-center gap-3 mb-10 max-w-xs sm:max-w-none mx-auto">
-          <button type="button" onClick={() => openMail(settings.email)}
-            className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-btn-primary text-btn-primary-fg font-medium text-sm hover:brightness-110 transition">
-            <Mail size={16} /> Send me a mail
-          </button>
-          <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full border border-hairline-strong text-fg font-medium text-sm hover:border-accent hover:text-accent-ink transition-colors">
-            <MessageCircle size={16} /> WhatsApp
-          </a>
-        </div>
-
         <div className="flex justify-center gap-3 mb-10">
-          {[...(settings.socialLinks || []).filter((l) => l.platform !== 'WhatsApp'), ...((settings.socialLinks || []).some((l) => l.platform === 'GitHub') ? [] : [{ platform: 'GitHub' as const, url: 'https://github.com/piash-me' }])].map((link) => {
+          {[...(settings.socialLinks || []).filter((l) => l.platform !== 'WhatsApp'), ...((settings.socialLinks || []).some((l) => l.platform === 'GitHub') ? [] : [{ platform: 'GitHub' as const, url: 'https://github.com/piash-me' }]), { platform: 'WhatsApp' as const, url: whatsappUrl(), label: 'WhatsApp' }].map((link) => {
             const Icon = iconForPlatform(link.platform);
             return (
               <a key={link.platform + link.url} href={link.url} target="_blank" rel="noopener noreferrer" title={link.label || link.platform} aria-label={link.label || link.platform}

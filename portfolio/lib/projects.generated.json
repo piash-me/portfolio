@@ -19,5 +19,59 @@
     "featured": true,
     "toolType": "Embedded App",
     "toolFileUrl": "/tools/geofence-generator.html"
+  },
+  {
+    "slug": "demo-python-example",
+    "title": "[DEMO] Python Analysis Example",
+    "category": "Python",
+    "tag": "Python",
+    "status": "In Progress",
+    "summary": "Demo entry showing how a Python project looks on the site. Replace with your own.",
+    "problem": "Demo text. Describe the question or manual task this project addresses.",
+    "solution": "Demo text. Describe what you built and how, for example a notebook that cleans delivery exports and summarizes them with Pandas.",
+    "impact": "Demo text. Replace with your real result, using your own figures.",
+    "tools": [
+      "Python",
+      "Pandas",
+      "Jupyter"
+    ],
+    "date": "2026-11-20",
+    "featured": false,
+    "githubUrl": "https://github.com/piash-me"
+  },
+  {
+    "slug": "demo-power-bi-dashboard",
+    "title": "[DEMO] Power BI Dashboard Example",
+    "category": "Analytics",
+    "tag": "Power BI",
+    "status": "Live",
+    "summary": "Demo entry showing how a dashboard project looks on the site. Replace with your own.",
+    "problem": "Demo text. Describe the reporting gap this dashboard closes.",
+    "solution": "Demo text. Describe the data sources, the model and the views you built.",
+    "impact": "Demo text. Replace with your real result, using your own figures.",
+    "tools": [
+      "Power BI",
+      "Excel",
+      "SQL"
+    ],
+    "date": "2026-11-10",
+    "featured": false
+  },
+  {
+    "slug": "demo-operations-process",
+    "title": "[DEMO] Operations Process Example",
+    "category": "Operations",
+    "tag": "Process Improvement",
+    "status": "Live",
+    "summary": "Demo entry showing how a process improvement project looks on the site. Replace with your own.",
+    "problem": "Demo text. Describe the process issue and who it affected.",
+    "solution": "Demo text. Describe the change you designed or implemented.",
+    "impact": "Demo text. Replace with your real result, using your own figures.",
+    "tools": [
+      "Excel",
+      "Process Design"
+    ],
+    "date": "2026-11-01",
+    "featured": false
   }
 ]

@@ -3,6 +3,11 @@
 Each project on thepiash.com is one Markdown file in this folder. Add a file, commit it, and the
 site rebuilds with the new project (Vercel deploys automatically).
 
+## Demo projects
+
+Files starting with `demo-` are examples so you can see how a finished project looks. Edit one
+to make it real, or delete the file to remove it from the site.
+
 ## Add a project
 
 1. Copy `_TEMPLATE.md` to a new file named after the project, lowercase with dashes,
