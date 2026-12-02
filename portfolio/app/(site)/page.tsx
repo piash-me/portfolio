@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
+import { openMail, whatsappUrl } from '@/lib/contact';
 import Link from 'next/link';
 import { getProjects, projects as fallbackProjects, type Project } from '@/lib/projects';
 import { getSiteSettings, fallbackSiteSettings, type SiteSettings } from '@/lib/siteSettings';
@@ -213,7 +214,6 @@ export default function HomePage() {
   const [skills, setSkills] = useState<SkillCategory[]>(fallbackSkills);
   const [projects, setProjects] = useState<Project[]>(fallbackProjects);
   const [activeCategory, setActiveCategory] = useState('All');
-  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     getSiteSettings().then(setSettings);
@@ -226,12 +226,6 @@ export default function HomePage() {
   const filteredProjects = (activeCategory === 'All' ? projects : projects.filter((p) => p.category === activeCategory))
     .slice()
     .sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
-
-  const copyEmail = () => {
-    navigator.clipboard?.writeText(settings.email);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1800);
-  };
 
   // Headline supports "|" to mark gradient-colored text:
   //   One pipe:  "plain text |gradient to the end"
@@ -269,8 +263,11 @@ export default function HomePage() {
               <a href="#projects" className="flex items-center gap-2 px-6 py-3 rounded-full border border-hairline text-sm hover:border-accent/50 hover:text-accent-ink transition-colors">
                 View Projects <ArrowRight size={16} />
               </a>
-              <a href="#contact" className="flex items-center gap-2 px-6 py-3 rounded-full border border-hairline text-sm hover:border-accent/50 hover:text-accent-ink transition-colors">
-                <Mail size={16} /> Contact Me
+              <button type="button" onClick={() => openMail(settings.email)} className="flex items-center gap-2 px-6 py-3 rounded-full border border-hairline text-sm hover:border-accent/50 hover:text-accent-ink transition-colors">
+                <Mail size={16} /> Send me a mail
+              </button>
+              <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-6 py-3 rounded-full border border-hairline text-sm hover:border-accent/50 hover:text-accent-ink transition-colors">
+                <MessageCircle size={16} /> WhatsApp
               </a>
             </div>
           </div>
@@ -281,7 +278,7 @@ export default function HomePage() {
               <div className="absolute -inset-1.5 rounded-[2.25rem] photo-ring" style={{ border: '1.5px solid rgb(var(--accent-rgb))' }} />
               <div className="absolute -inset-1.5 rounded-[2.25rem] photo-ring-dark" style={{ border: '1.5px solid transparent' }} />
               <div className="relative w-full h-full rounded-[2rem] glass overflow-hidden flex items-center justify-center">
-                <Image src={settings.photoUrl || '/photo.jpg'} alt={settings.name} fill className="object-cover" priority />
+                <Image src={settings.photoUrl || '/photo.jpg'} alt={settings.name} fill className="object-cover object-[50%_20%]" priority sizes="(min-width: 640px) 256px, 224px" />
               </div>
               <div className="absolute -bottom-3 -right-3 px-3.5 py-1.5 rounded-full bg-btn-primary text-btn-primary-fg mono-font text-[10px] font-semibold shadow-lg">
                 {settings.badgeText}
@@ -349,18 +346,11 @@ export default function HomePage() {
                   </div>
                   <h3 className="text-fg font-medium">{group.label}</h3>
                 </div>
-                <div className="space-y-3">
-                  {(group.skills || []).map((s) => (
-                    <div key={s.name}>
-                      <div className="flex justify-between text-xs text-fg-muted mb-1">
-                        <span>{s.name}</span><span className="mono-font">{s.level}%</span>
-                      </div>
-                      <div className="h-1.5 rounded-full bg-glass overflow-hidden">
-                        <div className="h-full rounded-full skill-bar-fill" style={{ width: `${s.level}%`, backgroundColor: group.colorHex }} />
-                      </div>
-                    </div>
+                <ul className="flex flex-wrap gap-2">
+                  {(group.skills || []).map((sk) => (
+                    <li key={sk.name} className="px-3 py-1.5 rounded-full border border-hairline text-xs text-fg-muted">{sk.name}</li>
                   ))}
-                </div>
+                </ul>
               </div>
             );
           })}
@@ -414,19 +404,22 @@ export default function HomePage() {
         <h2 className="display-font text-2xl sm:text-3xl text-fg mb-3">Let&apos;s talk about improving operations with data.</h2>
         <p className="text-fg-muted text-sm max-w-md mx-auto mb-10">Open to Operations, Data Analyst, and Business Intelligence opportunities.</p>
 
-        <a
-          href={`mailto:${settings.email}`}
-          onClick={copyEmail}
-          className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-btn-primary text-btn-primary-fg font-medium text-sm hover:brightness-110 transition-colors mb-8"
-        >
-          {copied ? <Check size={16} /> : <Mail size={16} />} {copied ? 'Email Copied' : settings.email}
-        </a>
+        <div className="flex flex-wrap justify-center gap-3 mb-8">
+          <button type="button" onClick={() => openMail(settings.email)}
+            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-btn-primary text-btn-primary-fg font-medium text-sm hover:brightness-110 transition-colors">
+            <Mail size={16} /> Send me a mail
+          </button>
+          <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-hairline-strong text-fg font-medium text-sm hover:border-accent hover:text-accent-ink transition-colors">
+            <MessageCircle size={16} /> Chat on WhatsApp
+          </a>
+        </div>
 
         <div className="flex flex-wrap justify-center gap-4 mb-8">
           <span className="flex items-center gap-2 px-5 py-2.5 rounded-full glass text-sm text-fg-muted"><MapPin size={15} /> {settings.location}</span>
         </div>
         <div className="flex flex-wrap justify-center gap-5 text-fg-muted">
-          {(settings.socialLinks || []).map((link) => {
+          {(settings.socialLinks || []).filter((l) => l.platform !== 'WhatsApp').map((link) => {
             const Icon = iconForPlatform(link.platform);
             return (
               <a key={link.platform + link.url} href={link.url} target="_blank" rel="noopener noreferrer" title={link.label || link.platform}>

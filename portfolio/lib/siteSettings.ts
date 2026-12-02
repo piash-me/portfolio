@@ -84,7 +84,7 @@ export const fallbackSiteSettings: SiteSettings = {
     { label: 'Core KPIs Owned', value: 5, suffix: '' },
     { label: 'Certifications', value: 5, suffix: '' },
   ],
-  email: 'piashm03@gmail.com',
+  email: '', // intentionally blank: the address lives in lib/contact.ts and is only revealed on click
   location: 'Al Khobar, Eastern, Saudi Arabia',
   socialLinks: [
     { platform: 'LinkedIn', url: 'https://www.linkedin.com/in/mohammadpiash' },
