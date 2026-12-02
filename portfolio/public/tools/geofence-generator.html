@@ -6,6 +6,8 @@
 <title>Geofence Generator | Mohammad Piash</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Inter',sans-serif;background:#eef2f7;color:#0f172a;font-size:14px;min-height:100vh}
@@ -129,6 +131,53 @@ select{cursor:pointer}
 .footer-sub{font-size:12.5px;opacity:.85;line-height:2}
 .footer a{color:#93c5fd;font-weight:800}
 @media(max-width:620px){.g2,.g3,.g4{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.hero h1{font-size:22px}}
+
+.dl-btn.preview{background:#f5f3ff;border-color:#a78bfa;color:#5b21b6}
+.dl-btn.preview:hover{background:#ede9fe;border-color:#8b5cf6}
+
+.modalOverlay{display:none;position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:1000;
+              align-items:center;justify-content:center;padding:18px}
+.modalOverlay.show{display:flex}
+.modalBox{background:#fff;border-radius:16px;width:100%;max-width:1100px;height:88vh;
+          display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.modalHead{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;
+           background:#0f172a;color:#fff;flex-shrink:0}
+.modalHead h3{font-size:15px;font-weight:800}
+.modalHead .sub{font-size:11.5px;opacity:.7;font-weight:500;margin-top:2px}
+.modalClose{background:rgba(255,255,255,.15);border:none;color:#fff;border-radius:8px;
+            width:30px;height:30px;cursor:pointer;font-size:16px}
+.modalClose:hover{background:rgba(255,255,255,.3)}
+.modalBody{flex:1;display:flex;overflow:hidden}
+#valMap{flex:1;min-width:0}
+.valPanel{width:300px;flex-shrink:0;background:#fff;border-left:1.5px solid #e2e8f0;
+          padding:16px;overflow-y:auto;font-size:13px}
+.valPanel h4{font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:#64748b;
+             margin:14px 0 8px;font-weight:800}
+.valPanel h4:first-child{margin-top:0}
+.legendRow{display:flex;align-items:center;gap:7px;font-size:12.5px;margin-bottom:5px}
+.legendSwatch{width:13px;height:13px;border-radius:3px;flex-shrink:0}
+.valInputRow{display:flex;gap:6px}
+.valInputRow input{flex:1;padding:7px 8px;border:1.5px solid #cbd5e1;border-radius:7px;font-size:12.5px;min-width:0}
+.valInputRow button{padding:7px 12px;border:none;background:#0f172a;color:#fff;border-radius:7px;
+                     font-size:12.5px;cursor:pointer;font-weight:700}
+.valHint{font-size:11px;color:#94a3b8;margin-top:5px;line-height:1.5}
+.valResult{margin-top:10px;padding:10px;background:#f8fafc;border:1.5px solid #e2e8f0;
+           border-radius:8px;font-size:12.5px;min-height:70px}
+.valResult .row{margin-bottom:5px}
+.valResult .ok{color:#15803d;font-weight:800}
+.valResult .bad{color:#b91c1c;font-weight:800}
+.valResult .muted{color:#94a3b8}
+.roadBtn2{margin-top:8px;width:100%;padding:8px;border:1.5px solid #93c5fd;border-radius:7px;
+          background:#eff6ff;color:#1d4ed8;font-weight:700;font-size:12.5px;cursor:pointer;font-family:'Inter',sans-serif}
+.roadBtn2:hover{background:#dbeafe}
+#valRoadResult{margin-top:6px;font-size:12px}
+#valRoadResult .ok{color:#15803d;font-weight:800}
+#valRoadResult .bad{color:#b91c1c;font-weight:800}
+#valGoogleResult{margin-top:6px;font-size:12px}
+#valGoogleResult .ok{color:#15803d;font-weight:800}
+#valGoogleResult .bad{color:#b91c1c;font-weight:800}
+.accTip{background:#fffbeb;border:1.5px solid #fde68a;border-radius:8px;padding:9px 11px;
+        font-size:11.5px;color:#78350f;line-height:1.7;margin-top:14px}
 </style>
 </head>
 <body>
@@ -146,6 +195,8 @@ select{cursor:pointer}
       <span class="chip">🏬 One file per store</span>
       <span class="chip">⬇ Download Buttons</span>
       <span class="chip">🔒 100% Local</span>
+      <span class="chip">🔍 Preview &amp; Validate</span>
+      <span class="chip">🌐 Firewall-proof (server proxy)</span>
     </div>
   </div>
 </div>
@@ -155,6 +206,7 @@ select{cursor:pointer}
 <div class="card">
   <div class="card-title"><span class="step-num">1</span> Upload Hub Coordinates</div>
   <div class="alert alert-blue">
+    Accepts <strong>.csv, .xlsx or .xls</strong> — the first sheet is used for Excel files.<br>
     <strong>Required columns:</strong> <code>store_code</code>, <code>latitude</code>, <code>longitude</code>
     &nbsp;·&nbsp; <strong>Optional:</strong> <code>hub_name</code>, <code>zip_code</code>, <code>country_code</code><br>
     Store codes are cleaned automatically — no need to worry about numeric codes like
@@ -164,11 +216,11 @@ select{cursor:pointer}
        onclick="document.getElementById('csvFile').click()"
        ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event)">
     <div class="dz-icon">📋</div>
-    <div class="dz-title">Drag &amp; drop your CSV file here</div>
-    <div class="dz-hint">or click to browse files</div>
+    <div class="dz-title">Drag &amp; drop your CSV or Excel file here</div>
+    <div class="dz-hint">.csv, .xlsx or .xls — or click to browse files</div>
     <div class="dz-loaded" id="dz-loaded" style="display:none"></div>
   </div>
-  <input type="file" id="csvFile" accept=".csv" style="display:none" onchange="loadCSV(this.files[0])">
+  <input type="file" id="csvFile" accept=".csv,.xlsx,.xls" style="display:none" onchange="loadFile(this.files[0])">
 </div>
 
 <div class="card">
@@ -249,7 +301,8 @@ select{cursor:pointer}
         </select>
       </div>
     </div>
-    <div class="field" id="apiKeyField"><label>API Key <span class="req">*</span></label><input type="password" id="apiKey"></div>
+    <div class="field" id="apiKeyField"><label>API Key</label><input type="password" id="apiKey" placeholder="Leave blank to use the server's configured key">
+      <div class="hint">Paste your own key, or leave blank if a key is already set up on the server (see README).</div></div>
     <div class="field" id="customUrlField" style="display:none;margin-top:10px"><label>Custom API endpoint URL</label><input type="text" id="customUrl"></div>
     <div class="api-links">
       🔗 Get free API keys &nbsp;·&nbsp;
@@ -276,7 +329,9 @@ select{cursor:pointer}
   <div class="alert alert-blue">
     Nothing downloads automatically — a ZIP button always appears, and if you have
     <strong>≤ 5 stores</strong> you'll also get a button for each store's file individually
-    (all download only when you click them).
+    (all download only when you click them). A <strong>🔍 Preview &amp; Validate</strong> button
+    is also available per store — opens an interactive map with the hub, every carrier fence,
+    and a click-to-check tool (straight-line instantly, real road-distance on demand).
   </div>
   <div class="tog-wrap" id="fmtTog">
     <button class="tog" onclick="setFmt(this,'kml')">📄 KML only</button>
@@ -310,14 +365,60 @@ select{cursor:pointer}
   <div class="footer-name">Created by Mohammad Piash</div>
   <div class="footer-sub">
     🌐 <a href="https://thepiash.com" target="_blank">thepiash.com</a>
-    &nbsp;·&nbsp; Geofence Generator v3.0
+    &nbsp;·&nbsp; Geofence Generator v5.0 (server-proxy edition)
     &nbsp;·&nbsp; 🔒 All data processed locally — nothing uploaded
   </div>
 </div>
 
 </div>
 
+<div class="modalOverlay" id="valOverlay">
+  <div class="modalBox">
+    <div class="modalHead">
+      <div>
+        <h3 id="valTitle">Preview &amp; Validate</h3>
+        <div class="sub" id="valSub">Hub + carrier fences</div>
+      </div>
+      <button class="modalClose" onclick="closeValidator()">✕</button>
+    </div>
+    <div class="modalBody">
+      <div id="valMap"></div>
+      <div class="valPanel">
+        <h4>Legend</h4>
+        <div id="valLegend"></div>
+
+        <h4>Check a point</h4>
+        <div class="valInputRow">
+          <input type="text" id="valCoordInput" placeholder="e.g. 24.9015, 46.9622">
+          <button onclick="valCheckFromInput()">Check</button>
+        </div>
+        <div class="valHint">Paste "lat, lng" (Google Maps → right-click → copy coordinates), or click the map.</div>
+
+        <div class="valResult" id="valResult"><div class="muted">Click the map or paste coordinates above.</div></div>
+
+        <button class="roadBtn2" id="valRoadBtn" onclick="valGetRoadDistance()">Get real road distance (your provider)</button>
+        <div id="valRoadResult"></div>
+
+        <h4>Check vs Google Maps</h4>
+        <div class="valInputRow">
+          <input type="text" id="valGoogleKey" placeholder="Google Maps API key">
+        </div>
+        <div class="valHint">Needs the Directions/Maps JavaScript API enabled on your Google Cloud key (requires billing, but this stays within the free monthly credit for occasional checks).</div>
+        <button class="roadBtn2" id="valGoogleBtn" onclick="valGetGoogleDistance()" style="border-color:#86efac;background:#f0fdf4;color:#15803d">Check vs Google (ground truth)</button>
+        <div id="valGoogleResult"></div>
+
+        <div class="accTip">
+          💡 Straight-line is only a reference. Spot-check real delivery addresses here, especially near ring roads/highways.
+          A buffer margin (e.g. 3km on a 15km contract) absorbs most remaining gaps. Found a bad one? Fix the road on
+          openstreetmap.org — it feeds back into route-distance providers automatically.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 let csvData=[], carriers=[], cidx=0, outFmt='both', geomType='route', outputs={};
 
@@ -354,29 +455,62 @@ function onDragLeave(){document.getElementById('dropZone').classList.remove('dra
 function onDrop(e){e.preventDefault();document.getElementById('dropZone').classList.remove('drag');
   if(e.dataTransfer.files[0])loadCSV(e.dataTransfer.files[0])}
 
-function loadCSV(f){
-  if(!f)return;
-  const reader=new FileReader();
-  reader.onload=evt=>{
-    const lines=evt.target.result.trim().split('\n');
-    const hdrs=lines[0].split(',').map(h=>h.trim().toLowerCase().replace(/\s+/g,'_').replace(/"/g,''));
-    csvData=lines.slice(1).filter(l=>l.trim()).map(l=>{
-      const v=l.split(',').map(x=>x.trim().replace(/^"|"$/g,''));
-      const row={};hdrs.forEach((h,i)=>row[h]=v[i]||'');
-      if(!row.latitude&&row.lat)row.latitude=row.lat;
-      if(!row.longitude&&(row.lon||row.lng))row.longitude=row.lon||row.lng;
-      if(!row.store_code&&row.storecode)row.store_code=row.storecode;
-      if(row.store_code)row.store_code=cleanCode(row.store_code);
-      return row;
-    });
-    const el=document.getElementById('dz-loaded');
-    el.style.display='inline-block';
-    el.textContent=`✓ Loaded ${csvData.length} stores from "${f.name}"`;
-    updatePreviews();
-    logMsg('info',`Loaded ${csvData.length} stores from ${f.name}`);
-  };
-  reader.readAsText(f);
+function parseCSVText(text, fname){
+  const lines=text.trim().split('\n');
+  const hdrs=lines[0].split(',').map(h=>h.trim().toLowerCase().replace(/\s+/g,'_').replace(/"/g,''));
+  csvData=lines.slice(1).filter(l=>l.trim()).map(l=>{
+    const v=splitCSVLine(l);
+    const row={};hdrs.forEach((h,i)=>row[h]=(v[i]||'').trim());
+    if(!row.latitude&&row.lat)row.latitude=row.lat;
+    if(!row.longitude&&(row.lon||row.lng))row.longitude=row.lon||row.lng;
+    if(!row.store_code&&row.storecode)row.store_code=row.storecode;
+    if(row.store_code)row.store_code=cleanCode(row.store_code);
+    return row;
+  });
+  const el=document.getElementById('dz-loaded');
+  el.style.display='inline-block';
+  el.textContent=`✓ Loaded ${csvData.length} stores from "${fname}"`;
+  updatePreviews();
+  logMsg('info',`Loaded ${csvData.length} stores from ${fname}`);
 }
+// Handles simple quoted commas too (e.g. "Riyadh, East")
+function splitCSVLine(l){
+  const out=[]; let cur='', inQ=false;
+  for(let i=0;i<l.length;i++){
+    const ch=l[i];
+    if(ch==='"'){inQ=!inQ;continue;}
+    if(ch===','&&!inQ){out.push(cur);cur='';continue;}
+    cur+=ch;
+  }
+  out.push(cur);
+  return out.map(x=>x.trim());
+}
+
+function loadFile(f){
+  if(!f)return;
+  const name=f.name.toLowerCase();
+  if(name.endsWith('.xlsx')||name.endsWith('.xls')){
+    const reader=new FileReader();
+    reader.onload=evt=>{
+      try{
+        const wb=XLSX.read(evt.target.result,{type:'array'});
+        const sheet=wb.Sheets[wb.SheetNames[0]];
+        const csvText=XLSX.utils.sheet_to_csv(sheet);
+        parseCSVText(csvText, f.name);
+      }catch(err){
+        logMsg('er',`Could not read "${f.name}" — ${err.message}`);
+        alert('Could not read this Excel file: '+err.message);
+      }
+    };
+    reader.readAsArrayBuffer(f);
+  }else{
+    const reader=new FileReader();
+    reader.onload=evt=>parseCSVText(evt.target.result, f.name);
+    reader.readAsText(f);
+  }
+}
+// kept for backward compatibility with anything still calling the old name
+function loadCSV(f){ loadFile(f); }
 
 function addCarrier(code='',name='',dist=null,buf=null,profile='driving-car'){
   carriers.push({id:cidx++,code,name,dist,buf,profile});
@@ -445,39 +579,25 @@ function circleCoords(lat,lng,km,pts=80){
     res.push([lng+dg*Math.sin(a),lat+dl*Math.cos(a)]);}
   return res;
 }
-async function callORS(lat,lng,km,prof,smooth,key){
-  const r=await fetch(`https://api.openrouteservice.org/v2/isochrones/${prof}`,{method:'POST',
-    headers:{'Content-Type':'application/json','Authorization':key},
-    body:JSON.stringify({locations:[[lng,lat]],range:[km*1000],range_type:'distance',smoothing:smooth,area_units:'km'})});
-  if(!r.ok)throw new Error(`ORS ${r.status}`);
-  return (await r.json()).features[0].geometry.coordinates[0];
-}
-async function callHERE(lat,lng,km,key){
-  const r=await fetch(`https://isoline.router.hereapi.com/v8/isolines?transportMode=car&origin=${lat},${lng}&range[type]=distance&range[values]=${Math.round(km*1000)}&apiKey=${key}`);
-  if(!r.ok)throw new Error(`HERE ${r.status}`);
-  const ring=(await r.json()).isolines[0].polygons[0].outer;
-  const c=[];for(let i=0;i<ring.length;i+=2)c.push([ring[i+1],ring[i]]);return c;
-}
-async function callTomTom(lat,lng,km,key){
-  const r=await fetch(`https://api.tomtom.com/routing/1/calculateReachableRange/${lat},${lng}/json?key=${key}&distanceBudgetInMeters=${Math.round(km*1000)}&routeType=fastest&traffic=false`,{method:'POST'});
-  if(!r.ok)throw new Error(`TomTom ${r.status}`);
-  return (await r.json()).reachableRange.boundary.map(p=>[p.longitude,p.latitude]);
-}
-async function callMapbox(lat,lng,km,key){
-  const mins=Math.max(1,Math.round((km/40)*60));
-  const r=await fetch(`https://api.mapbox.com/isochrone/v1/mapbox/driving/${lng},${lat}?contours_minutes=${mins}&polygons=true&access_token=${key}`);
-  if(!r.ok)throw new Error(`Mapbox ${r.status}`);
-  return (await r.json()).features[0].geometry.coordinates[0];
+// All route-distance calls go through this server's own /api/isochrone
+// endpoint instead of calling providers directly from the browser — the
+// external call happens on the server, so an office firewall blocking
+// api.openrouteservice.org (etc.) from your browser no longer matters.
+async function callProxyIsochrone(provider,lat,lng,km,profile,smooth,key){
+  const params=new URLSearchParams({provider,lat,lng,km,profile:profile||'driving-car',smoothing:smooth||25});
+  if(key) params.set('key',key);
+  const r=await fetch(`/api/tools/geofence-isochrone?${params.toString()}`);
+  const d=await r.json();
+  if(!r.ok)throw new Error(d.error||`Proxy ${r.status}`);
+  return d.coordinates;
 }
 async function getCoords(lat,lng,km,profile){
   const prov=document.getElementById('apiProvider').value;
   const key=document.getElementById('apiKey').value.trim();
   const smooth=parseInt(document.getElementById('smoothing').value);
   if(geomType==='linear'||prov==='none')return circleCoords(lat,lng,km);
-  if(prov==='ors')return callORS(lat,lng,km,profile,smooth,key);
-  if(prov==='here')return callHERE(lat,lng,km,key);
-  if(prov==='tomtom')return callTomTom(lat,lng,km,key);
-  if(prov==='mapbox')return callMapbox(lat,lng,km,key);
+  if(['ors','here','tomtom','mapbox'].includes(prov))
+    return callProxyIsochrone(prov,lat,lng,km,profile,smooth,key);
   return circleCoords(lat,lng,km);
 }
 
@@ -509,8 +629,8 @@ async function startGeneration(){
   const errs=[];
   if(!csvData.length)errs.push('Upload a hub coordinates CSV file first (Step 1).');
   const prov=document.getElementById('apiProvider').value;
-  if(geomType==='route'&&prov!=='none'&&!document.getElementById('apiKey').value.trim())
-    errs.push('API key is required for route distance polygon (Step 3).');
+  // No hard requirement for a pasted key here — the server may have one configured
+  // (see README). If neither is set, the proxy returns a clear error per fence below.
   const active=carriers.filter(c=>c.code.trim());
   if(!active.length)errs.push('Add at least one carrier with a code (Step 4).');
   active.forEach(c=>{
@@ -546,7 +666,7 @@ async function startGeneration(){
     const hname=hub.hub_name||hub.name||store;
     const lat=parseFloat(hub.latitude||hub.lat);
     const lng=parseFloat(hub.longitude||hub.lon||hub.lng);
-    const marks=[], gjf=[];
+    const marks=[], gjf=[], valFences=[];
 
     logMsg('info',`Store: ${store}`);
 
@@ -571,6 +691,8 @@ async function startGeneration(){
         };
         marks.push(buildMark(fname,coords,meta));
         gjf.push({type:'Feature',properties:{...meta},geometry:{type:'Polygon',coordinates:[coords.map(p=>[p[0],p[1]])]}});
+        valFences.push({name:fname,code:c.code,distKm:c.dist,bufKm:c.buf,effKm:eff,
+          latlngs:coords.map(p=>[p[1],p[0]])});
         logMsg('ok',`  ${fname} — OK`); gOk++;
       }catch(err){logMsg('er',`  ${fname} — ${err.message}`);gFail++;}
     }
@@ -580,7 +702,8 @@ async function startGeneration(){
       metadata:{store_code:store,fence_count:gjf.length,generated:new Date().toISOString()},
       features:gjf},null,2);
 
-    storeFiles.push({store,kml:kmlStr,geojson:gjStr});
+    storeFiles.push({store,kml:kmlStr,geojson:gjStr,
+      valData:{hub:{lat,lng,name:hname},fences:valFences}});
   }
 
   setProgress(100,'✓ Building files…');
@@ -610,7 +733,7 @@ async function startGeneration(){
   dlRow.appendChild(zipBtn);
 
   if(nStores<=5){
-    storeFiles.forEach(sf=>{
+    storeFiles.forEach((sf,idx)=>{
       if(outFmt==='kml'||outFmt==='both'){
         const b=document.createElement('button'); b.className='dl-btn';
         b.innerHTML=`⬇ ${sf.store}.kml`;
@@ -623,7 +746,22 @@ async function startGeneration(){
         b.onclick=()=>dlFile(sf.geojson,`${sf.store}_GEOFENCES.geojson`,'application/json');
         dlRow.appendChild(b);
       }
+      const pv=document.createElement('button'); pv.className='dl-btn preview';
+      pv.innerHTML=`🔍 Preview ${sf.store}`;
+      pv.onclick=()=>openValidator(idx);
+      dlRow.appendChild(pv);
     });
+  } else {
+    const pv=document.createElement('button'); pv.className='dl-btn preview';
+    pv.innerHTML='🔍 Preview a store…';
+    pv.onclick=()=>{
+      const code=prompt('Enter the store code to preview (e.g. P721):');
+      if(!code)return;
+      const idx=storeFiles.findIndex(sf=>sf.store.toUpperCase()===cleanCode(code));
+      if(idx===-1){alert('Store "'+code+'" not found in this run.');return;}
+      openValidator(idx);
+    };
+    dlRow.appendChild(pv);
   }
 
   const rb=document.createElement('button');rb.className='reset-btn';
@@ -645,6 +783,141 @@ function dlBlob(blob,name){
   const a=document.createElement('a');
   a.href=URL.createObjectURL(blob);
   a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);
+}
+
+// ===== Preview & Validate =====
+const VAL_COLORS=['#dc2626','#2563eb','#059669','#d97706','#7c3aed','#db2777','#0891b2','#65a30d'];
+let valMap=null, valLayers=[], valMarker=null, valLastPoint=null, valCurrentStore=null;
+
+function haversineKm(a,b){
+  const R=6371,toRad=d=>d*Math.PI/180;
+  const dLat=toRad(b[0]-a[0]),dLon=toRad(b[1]-a[1]);
+  const x=Math.sin(dLat/2)**2+Math.cos(toRad(a[0]))*Math.cos(toRad(b[0]))*Math.sin(dLon/2)**2;
+  return 2*R*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));
+}
+function pointInPolygon(pt,poly){
+  let inside=false; const [plat,plon]=pt;
+  for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+    const [yi,xi]=poly[i],[yj,xj]=poly[j];
+    if(((yi>plat)!==(yj>plat))&&(plon<(xj-xi)*(plat-yi)/(yj-yi)+xi))inside=!inside;
+  }
+  return inside;
+}
+
+function openValidator(idx){
+  const sf=storeFiles[idx]; if(!sf||!sf.valData)return;
+  valCurrentStore=sf;
+  document.getElementById('valTitle').textContent=`Preview & Validate — ${sf.store}`;
+  document.getElementById('valSub').textContent=`${sf.valData.fences.length} carrier fence(s) · click the map or paste coordinates`;
+  document.getElementById('valOverlay').classList.add('show');
+  document.getElementById('valResult').innerHTML='<div class="muted">Click the map or paste coordinates above.</div>';
+  document.getElementById('valRoadResult').innerHTML='';
+  document.getElementById('valCoordInput').value='';
+
+  setTimeout(()=>{
+    if(!valMap){
+      valMap=L.map('valMap');
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors',maxZoom:18}).addTo(valMap);
+      valMap.on('click',e=>valCheckPoint([e.latlng.lat,e.latlng.lng]));
+    }
+    valLayers.forEach(l=>valMap.removeLayer(l)); valLayers=[];
+    if(valMarker){valMap.removeLayer(valMarker);valMarker=null;}
+
+    const legend=document.getElementById('valLegend'); legend.innerHTML='';
+    const hubLL=[sf.valData.hub.lat,sf.valData.hub.lng];
+    const hubM=L.circleMarker(hubLL,{radius:7,color:'#111827',fillColor:'#111827',fillOpacity:1}).addTo(valMap).bindTooltip('Hub — '+sf.store);
+    valLayers.push(hubM);
+    legend.innerHTML+=`<div class="legendRow"><span class="legendSwatch" style="background:#111827;border-radius:50%"></span>Hub — ${sf.store}</div>`;
+
+    const bounds=[hubLL];
+    sf.valData.fences.forEach((fc,i)=>{
+      const color=VAL_COLORS[i%VAL_COLORS.length];
+      const poly=L.polygon(fc.latlngs,{color,weight:2,fillOpacity:.1}).addTo(valMap)
+        .bindTooltip(`${fc.name} (${fc.effKm}km effective)`);
+      valLayers.push(poly);
+      fc.latlngs.forEach(p=>bounds.push(p));
+      legend.innerHTML+=`<div class="legendRow"><span class="legendSwatch" style="background:${color}"></span>${fc.code} (${fc.effKm}km)</div>`;
+    });
+    valMap.invalidateSize();
+    if(bounds.length>1) valMap.fitBounds(bounds,{padding:[30,30]});
+    else valMap.setView(hubLL,11);
+  },60);
+}
+function closeValidator(){document.getElementById('valOverlay').classList.remove('show');}
+
+function valCheckPoint(pt){
+  if(!valCurrentStore)return;
+  valLastPoint=pt;
+  if(valMarker)valMap.removeLayer(valMarker);
+  valMarker=L.circleMarker(pt,{radius:8,color:'#111827',weight:2,fillColor:'#fbbf24',fillOpacity:1}).addTo(valMap);
+
+  const hubLL=[valCurrentStore.valData.hub.lat,valCurrentStore.valData.hub.lng];
+  const straight=haversineKm(hubLL,pt);
+  let rows=`<div class="row"><b>Straight-line from hub:</b> ${straight.toFixed(2)} km</div>`;
+  valCurrentStore.valData.fences.forEach(fc=>{
+    const inside=pointInPolygon(pt,fc.latlngs);
+    rows+=`<div class="row">${fc.code} (${fc.effKm}km fence): <span class="${inside?'ok':'bad'}">${inside?'Inside':'Outside'}</span></div>`;
+  });
+  document.getElementById('valResult').innerHTML=rows;
+  document.getElementById('valRoadResult').innerHTML='';
+}
+function valCheckFromInput(){
+  const raw=document.getElementById('valCoordInput').value.trim();
+  const parts=raw.split(',').map(s=>parseFloat(s.trim()));
+  if(parts.length!==2||parts.some(isNaN)){
+    document.getElementById('valResult').innerHTML='<div class="bad">Paste as "lat, lng", e.g. 24.9015, 46.9622</div>';
+    return;
+  }
+  valMap.panTo(parts);
+  valCheckPoint(parts);
+}
+
+// Both the "real road distance" and "check vs Google" buttons now go through
+// this server's own /api/distance endpoint — server-to-server, so Google's
+// REST API works directly with no CORS workaround, and no office firewall
+// blocking the browser can interfere with any provider.
+async function callProxyDistance(provider,lat1,lng1,lat2,lng2,profile,key){
+  const params=new URLSearchParams({provider,lat1,lng1,lat2,lng2,profile:profile||'driving-car'});
+  if(key) params.set('key',key);
+  const r=await fetch(`/api/tools/geofence-distance?${params.toString()}`);
+  const d=await r.json();
+  if(!r.ok)throw new Error(d.error||`Proxy ${r.status}`);
+  return d.km;
+}
+
+async function valGetRoadDistance(){
+  const el=document.getElementById('valRoadResult');
+  if(!valLastPoint||!valCurrentStore){el.innerHTML='Click the map or check a point first.';return;}
+  const prov=document.getElementById('apiProvider').value;
+  if(geomType==='linear'||prov==='none'){el.innerHTML='No routing provider configured (Linear/Circular mode) — switch to Route Distance in Step 3.';return;}
+  if(!['ors','here','tomtom','mapbox'].includes(prov)){el.innerHTML='Live check isn\'t available for a custom endpoint — use "Check vs Google" instead.';return;}
+  const key=document.getElementById('apiKey').value.trim();
+  el.innerHTML='Calling routing provider…';
+  try{
+    const hub=valCurrentStore.valData.hub;
+    const km=await callProxyDistance(prov,hub.lat,hub.lng,valLastPoint[0],valLastPoint[1],null,key);
+    const straight=haversineKm([hub.lat,hub.lng],valLastPoint);
+    el.innerHTML=`<div class="row"><b>Real road distance:</b> <span class="ok">${km.toFixed(2)} km</span></div>
+      <div class="row">vs straight-line: ${straight.toFixed(2)} km (gap: ${(km-straight).toFixed(1)} km)</div>`;
+  }catch(err){
+    el.innerHTML=`<span class="bad">${err.message}</span>`;
+  }
+}
+
+async function valGetGoogleDistance(){
+  const el=document.getElementById('valGoogleResult');
+  if(!valLastPoint||!valCurrentStore){el.innerHTML='Click the map or check a point first.';return;}
+  const key=document.getElementById('valGoogleKey').value.trim();
+  el.innerHTML='Calling Google…';
+  try{
+    const hub=valCurrentStore.valData.hub;
+    const km=await callProxyDistance('google',hub.lat,hub.lng,valLastPoint[0],valLastPoint[1],null,key);
+    const straight=haversineKm([hub.lat,hub.lng],valLastPoint);
+    el.innerHTML=`<div class="row"><b>Google road distance:</b> <span class="ok">${km.toFixed(2)} km</span></div>
+      <div class="row">vs straight-line: ${straight.toFixed(2)} km (gap: ${(km-straight).toFixed(1)} km)</div>`;
+  }catch(err){
+    el.innerHTML=`<span class="bad">${err.message}</span>`;
+  }
 }
 
 function resetAll(){
