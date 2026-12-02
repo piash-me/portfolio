@@ -423,6 +423,7 @@ select{cursor:pointer}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 let csvData=[], carriers=[], cidx=0, outFmt='both', geomType='route', outputs={};
+let storeFiles=[]; // populated by startGeneration(), read by openValidator()
 
 window.onload=()=>{
   addCarrier('','',null,null,'driving-car');
@@ -661,7 +662,7 @@ async function startGeneration(){
   const total=active.length*csvData.length;
   let done=0,gOk=0,gFail=0;
   const zip = new JSZip();
-  const storeFiles=[]; // {store, kml, geojson}
+  storeFiles=[]; // reset the shared array for this run — {store, kml, geojson, valData}
 
   for(const hub of csvData){
     const store=cleanCode(hub.store_code||hub.storecode||'HUB');
