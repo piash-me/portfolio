@@ -1,7 +1,5 @@
 // Shared blog post data — used by both the blog listing and single post pages.
-// Once Sanity is connected, replace this array with a fetch of POSTS_QUERY and
-// render `body` (PortableText blocks) via @portabletext/react instead of this
-// simplified block array. The block shape mirrors that swap intentionally.
+// Blog posts live in this array. Add an object to publish a post.
 
 export type PostBlock =
   | { type: 'paragraph'; text: string }
@@ -12,10 +10,10 @@ export type Post = {
   slug: string;
   title: string;
   category: string; // flexible, same reasoning as Project['category']
-  readTime?: string; // only present on the local fallback examples — Sanity posts don't have this field
+  readTime?: string;
   date?: string;
   excerpt: string;
-  body: PostBlock[] | any[]; // local examples use PostBlock[]; live Sanity posts use Portable Text blocks instead — see the detail page for how both are rendered
+  body: PostBlock[] | any[];
 };
 
 export const posts: Post[] = [
@@ -88,15 +86,6 @@ export const posts: Post[] = [
   },
 ];
 
-// Fetches live posts from Sanity if configured and has content; otherwise falls
-// back to the examples above. Same pattern as getProjects() in lib/projects.ts.
 export async function getPosts(): Promise<Post[]> {
-  if (!process.env.NEXT_PUBLIC_SANITY_PROJECT_ID) return posts;
-  try {
-    const { sanityClient, POSTS_QUERY } = await import('./sanity');
-    const live = await sanityClient.fetch(POSTS_QUERY);
-    return Array.isArray(live) && live.length > 0 ? live : posts;
-  } catch {
-    return posts;
-  }
+  return posts;
 }
