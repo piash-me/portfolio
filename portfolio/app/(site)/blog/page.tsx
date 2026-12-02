@@ -30,7 +30,7 @@ export default function BlogPage() {
   return (
     <main className="min-h-screen pt-24">
       <div className="max-w-4xl mx-auto px-6 py-16">
-        <p className="mono-font text-xs tracking-[0.3em] text-bronze mb-3">WRITING</p>
+        <p className="mono-font text-xs tracking-[0.3em] text-accent-ink mb-3">WRITING</p>
         <h1 className="display-font text-3xl sm:text-4xl text-fg mb-3">Notes from the intersection of ops and data.</h1>
         <p className="text-fg-muted max-w-xl mb-10">Short, practical write-ups on operations, automation, and the BI tools I use day to day.</p>
 
@@ -58,7 +58,7 @@ export default function BlogPage() {
                 {p.readTime && <span className="text-[11px] text-fg-muted flex items-center gap-1"><Clock size={11} /> {p.readTime}</span>}
                 {p.date && <span className="text-[11px] text-fg-muted">{p.date}</span>}
               </div>
-              <h2 className="text-fg font-medium text-lg mb-2 flex items-center gap-2 group-hover:text-violet transition-colors">
+              <h2 className="text-fg font-medium text-lg mb-2 flex items-center gap-2 group-hover:text-accent-ink transition-colors">
                 {p.title}
                 <ArrowUpRight size={15} className="text-fg-muted opacity-0 group-hover:opacity-100 transition-opacity" />
               </h2>
@@ -71,7 +71,7 @@ export default function BlogPage() {
         {visibleCount < filtered.length && (
           <div className="text-center mt-10">
             <button onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
-              className="px-6 py-2.5 rounded-full border border-hairline text-sm text-fg-muted hover:border-violet/50 hover:text-violet transition-colors">
+              className="px-6 py-2.5 rounded-full border border-hairline text-sm text-fg-muted hover:border-accent/50 hover:text-accent-ink transition-colors">
               Load More ({filtered.length - visibleCount} remaining)
             </button>
           </div>

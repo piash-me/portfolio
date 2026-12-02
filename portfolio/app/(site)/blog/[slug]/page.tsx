@@ -49,7 +49,7 @@ const portableTextComponents = {
       return (
         <a
           href={href}
-          className="text-violet underline underline-offset-2 hover:text-fg transition-colors"
+          className="text-accent-ink underline underline-offset-2 hover:text-fg transition-colors"
           {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
         >
           {children}
@@ -90,7 +90,7 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
             <ul className="space-y-1.5">
               {headings.map((h) => (
                 <li key={h.id}>
-                  <a href={`#${h.id}`} className="text-sm text-fg-muted hover:text-violet transition-colors">{h.text}</a>
+                  <a href={`#${h.id}`} className="text-sm text-fg-muted hover:text-accent-ink transition-colors">{h.text}</a>
                 </li>
               ))}
             </ul>

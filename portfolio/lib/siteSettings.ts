@@ -60,16 +60,16 @@ export const fallbackSiteSettings: SiteSettings = {
   name: 'Mohammad Piash',
   currentTitle: 'E-commerce Operations Team Leader | Last-Mile Delivery Operations | Operations Analytics | Process Optimization | Performance Improvement',
   company: 'Al-Dawaa Medical Services Co.',
-  heroEyebrow: 'OPERATIONS, IMPROVED THROUGH DATA',
-  heroHeadline: 'I look for the |insight hiding| in operations data.',
-  heroSubtext: "I'm part of the last-mile delivery and operations team at Al-Dawaa Medical Services Co. across all regions of Saudi Arabia — monitoring fleet performance, SLA compliance, and driver output to keep things on track. I use SQL, Power BI, and Python to turn On-Time Delivery and rider utilization data into decisions that help move those numbers in the right direction, while bringing operational thinking and ideas for last-mile app enhancements to the table.",
+  heroEyebrow: 'E-COMMERCE OPERATIONS & PLANNING',
+  heroHeadline: 'Building efficient, |data-driven operations| at scale.',
+  heroSubtext: "I started on the road as a delivery driver, and now I lead e-commerce last-mile operations across Saudi Arabia. I like the messy problems: routing, capacity, SLAs, processes that break at 6 pm. Then I build the tools and systems that fix them. Curious by default, practical by habit.",
   roleTags: [
-    'Operations Data Analyst',
-    'Process Improvement through Data',
-    'SLA & Fleet Performance Analytics',
-    'Data-Driven Operations Leader',
+    'Last-Mile & Fleet Operations',
+    'Operations Planning & Optimization',
+    'Project Implementation & Process Design',
+    'Analytics & Performance Reporting',
   ],
-  badgeText: 'OPEN TO DATA ANALYST ROLES',
+  badgeText: 'OPEN TO OPPORTUNITIES',
   aboutHeadline: 'Every role built the next.',
   learningNote: 'Learning is my first choice — there is always another skill worth picking up.',
   timeline: [
@@ -84,10 +84,11 @@ export const fallbackSiteSettings: SiteSettings = {
     { label: 'Core KPIs Owned', value: 5, suffix: '' },
     { label: 'Certifications', value: 5, suffix: '' },
   ],
-  email: 'piashm03@gmail.com',
+  email: '', // intentionally blank: the address lives in lib/contact.ts and is only revealed on click
   location: 'Al Khobar, Eastern, Saudi Arabia',
   socialLinks: [
     { platform: 'LinkedIn', url: 'https://www.linkedin.com/in/mohammadpiash' },
+    { platform: 'GitHub', url: 'https://github.com/piash-me' },
     { platform: 'WhatsApp', url: 'https://wa.me/966562677858' },
   ],
   experience: [
@@ -111,13 +112,10 @@ export const fallbackSiteSettings: SiteSettings = {
     ]},
   ],
   education: [
-    { title: 'Higher Secondary Certificate, Entrepreneurship Development', org: 'Islamia Technical And Business Management College', period: 'Jan 2013 – Dec 2014' },
+    { title: 'Studied Entrepreneurship Development', org: 'Islamia Technical And Business Management College', period: 'Jan 2013 – Dec 2014' },
   ],
   certifications: [
     'Microsoft Excel — Data Analysis with Excel Pivot Tables',
-    'Microsoft PowerPoint: School to Corporate — Basic to Advance',
-    'ChatGPT Artificial Intelligence',
-    'Google Bard',
     'Cyber Security (Honors: Cyber Security Expert)',
   ],
 };

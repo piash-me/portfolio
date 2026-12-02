@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import Navbar from '@/components/Navbar';
-import DataPulse from '@/components/DataPulse';
 import { getSiteSettings } from '@/lib/siteSettings';
 
 export const revalidate = 60; // keeps the nav name in sync with Sanity within about a minute of any change
@@ -9,22 +8,22 @@ export const revalidate = 60; // keeps the nav name in sync with Sanity within a
 export const metadata: Metadata = {
   metadataBase: new URL('https://thepiash.com'),
   title: {
-    default: 'Mohammad Piash — Data Analyst in Operations',
+    default: 'Mohammad Piash — E-commerce Operations & Planning',
     template: '%s · Mohammad Piash',
   },
   description:
-    'Data Analyst working inside e-commerce operations. Last-mile logistics, SQL, Power BI, and process improvement at Al-Dawaa Medical Services Co.',
+    'E-commerce Operations & Planning professional. Last-mile operations, fleet management, 3PL, project implementation and analytics at Al-Dawaa Medical Services Co.',
   keywords: [
-    'data analyst portfolio',
-    'operations data analyst',
+    'operations planning portfolio',
+    'e-commerce operations planner',
     'business intelligence',
     'last mile delivery operations',
     'power bi analyst',
     'logistics technology',
   ],
   openGraph: {
-    title: 'Mohammad Piash — Data Analyst in Operations',
-    description: 'Data Analyst working inside e-commerce operations — SQL, Power BI, and process improvement.',
+    title: 'Mohammad Piash — E-commerce Operations & Planning',
+    description: 'E-commerce Operations & Planning professional — last-mile, fleet, 3PL, delivery performance, project implementation and analytics.',
     url: 'https://thepiash.com',
     siteName: 'Mohammad Piash',
     type: 'website',
@@ -32,8 +31,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Mohammad Piash — Data Analyst in Operations',
-    description: 'Data Analyst working inside e-commerce operations — SQL, Power BI, and process improvement.',
+    title: 'Mohammad Piash — E-commerce Operations & Planning',
+    description: 'E-commerce Operations & Planning professional — last-mile, fleet, 3PL, delivery performance, project implementation and analytics.',
     images: ['/og-image.png'],
   },
   robots: { index: true, follow: true },
@@ -53,8 +52,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       </head>
       <body className="bg-obsidian text-fg font-body">
         <div className="grain" />
-        <DataPulse side="left" />
-        <DataPulse side="right" />
         <Navbar name={settings.name} />
         {children}
       </body>

@@ -9,7 +9,7 @@ function EmbeddedAppDemo() {
   return (
     <div className="glass rounded-2xl p-6">
       <div className="flex items-center gap-2 mb-4">
-        <Zap size={16} className="text-violet" />
+        <Zap size={16} className="text-accent-ink" />
         <h3 className="text-fg font-medium">Embedded App</h3>
         <span className="mono-font text-[10px] px-2 py-0.5 rounded-full border border-hairline text-fg-muted ml-auto">iframe</span>
       </div>
@@ -48,7 +48,7 @@ function ApiBackedToolDemo() {
   return (
     <div className="glass rounded-2xl p-6">
       <div className="flex items-center gap-2 mb-4">
-        <Code2 size={16} className="text-bronze" />
+        <Code2 size={16} className="text-accent-ink" />
         <h3 className="text-fg font-medium">API-backed Tool</h3>
         <span className="mono-font text-[10px] px-2 py-0.5 rounded-full border border-hairline text-fg-muted ml-auto">/api/tools</span>
       </div>
@@ -59,16 +59,16 @@ function ApiBackedToolDemo() {
         <div>
           <label className="text-xs text-fg-muted block mb-1.5">Daily deliveries</label>
           <input type="number" value={rows} onChange={(e) => setRows(Number(e.target.value))}
-            className="w-full bg-glass border border-hairline rounded-lg px-3 py-2 text-sm text-fg outline-none focus:border-violet/50" />
+            className="w-full bg-glass border border-hairline rounded-lg px-3 py-2 text-sm text-fg outline-none focus:border-accent/50" />
         </div>
         <div>
           <label className="text-xs text-fg-muted block mb-1.5">Current late rate (%)</label>
           <input type="number" value={lateRate} onChange={(e) => setLateRate(Number(e.target.value))}
-            className="w-full bg-glass border border-hairline rounded-lg px-3 py-2 text-sm text-fg outline-none focus:border-violet/50" />
+            className="w-full bg-glass border border-hairline rounded-lg px-3 py-2 text-sm text-fg outline-none focus:border-accent/50" />
         </div>
       </div>
       <button onClick={runTool} disabled={loading}
-        className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-btn-primary text-btn-primary-fg text-sm font-medium hover:opacity-90 transition-colors disabled:opacity-50">
+        className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-btn-primary text-btn-primary-fg text-sm font-medium hover:brightness-110 transition-colors disabled:opacity-50">
         <Play size={14} /> {loading ? 'Calculating…' : 'Run prediction'}
       </button>
       {result && (
@@ -78,7 +78,7 @@ function ApiBackedToolDemo() {
             <p className="text-xs text-fg-muted mt-1">Projected breaches / day</p>
           </div>
           <div className="rounded-xl bg-glass p-4">
-            <p className={`mono-font text-2xl ${result.riskLevel === 'High' ? 'text-red-400' : result.riskLevel === 'Moderate' ? 'text-amber-400' : 'text-emerald-400'}`}>
+            <p className={`mono-font text-2xl ${result.riskLevel === 'High' ? 'text-bad' : result.riskLevel === 'Moderate' ? 'text-warn' : 'text-ok'}`}>
               {result.riskLevel}
             </p>
             <p className="text-xs text-fg-muted mt-1">Risk level</p>
@@ -93,7 +93,7 @@ export default function ToolsPage() {
   return (
     <main className="min-h-screen pt-24 px-6 pb-20">
       <div className="max-w-3xl mx-auto">
-        <p className="mono-font text-xs tracking-[0.3em] text-bronze mb-3">TOOLS</p>
+        <p className="mono-font text-xs tracking-[0.3em] text-accent-ink mb-3">TOOLS</p>
         <h1 className="display-font text-3xl sm:text-4xl text-fg mb-3">Two patterns, one project schema.</h1>
         <p className="text-fg-muted mb-10 max-w-xl">
           This page is the template every future data/automation tool follows. Publish a new project in Sanity,

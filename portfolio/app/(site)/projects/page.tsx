@@ -34,7 +34,7 @@ export default function ProjectsPage() {
           <ArrowLeft size={15} /> Back to Home
         </Link>
 
-        <p className="mono-font text-xs tracking-[0.3em] text-bronze mb-3">ALL PROJECTS</p>
+        <p className="mono-font text-xs tracking-[0.3em] text-accent-ink mb-3">ALL PROJECTS</p>
         <h1 className="display-font text-3xl sm:text-4xl text-fg mb-10">Every project, one place.</h1>
 
         <div className="flex flex-col sm:flex-row gap-4 mb-10">
@@ -61,9 +61,9 @@ export default function ProjectsPage() {
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2">
                   <span className="mono-font text-[10px] px-2 py-1 rounded-full border border-hairline text-fg-muted">{p.tag}</span>
-                  {p.featured && <span className="text-[10px] mono-font text-bronze">★ Featured</span>}
+                  {p.featured && <span className="text-[10px] mono-font text-accent-ink">★ Featured</span>}
                 </div>
-                <span className={`text-[10px] mono-font ${p.status === 'Live' ? 'text-emerald-400' : 'text-amber-400'}`}>{p.status}</span>
+                <span className={`text-[10px] mono-font ${p.status === 'Live' ? 'text-ok' : 'text-warn'}`}>{p.status}</span>
               </div>
               <h3 className="text-fg font-medium text-lg mb-2 flex items-center gap-2">
                 {p.title}
@@ -79,7 +79,7 @@ export default function ProjectsPage() {
         {visibleCount < filtered.length && (
           <div className="text-center mt-10">
             <button onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
-              className="px-6 py-2.5 rounded-full border border-hairline text-sm text-fg-muted hover:border-violet/50 hover:text-violet transition-colors">
+              className="px-6 py-2.5 rounded-full border border-hairline text-sm text-fg-muted hover:border-accent/50 hover:text-accent-ink transition-colors">
               Load More ({filtered.length - visibleCount} remaining)
             </button>
           </div>
