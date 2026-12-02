@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import Navbar from '@/components/Navbar';
-import DataPulse from '@/components/DataPulse';
 import { getSiteSettings } from '@/lib/siteSettings';
 
 export const revalidate = 60; // keeps the nav name in sync with Sanity within about a minute of any change
@@ -24,7 +23,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: 'Mohammad Piash — Data Analyst in Operations',
-    description: 'Data Analyst working inside e-commerce operations — SQL, Power BI, and process improvement.',
+    description: 'E-commerce Operations & Planning professional — last-mile, fleet, 3PL, SLA performance, project implementation and analytics.',
     url: 'https://thepiash.com',
     siteName: 'Mohammad Piash',
     type: 'website',
@@ -33,7 +32,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Mohammad Piash — Data Analyst in Operations',
-    description: 'Data Analyst working inside e-commerce operations — SQL, Power BI, and process improvement.',
+    description: 'E-commerce Operations & Planning professional — last-mile, fleet, 3PL, SLA performance, project implementation and analytics.',
     images: ['/og-image.png'],
   },
   robots: { index: true, follow: true },
@@ -53,8 +52,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       </head>
       <body className="bg-obsidian text-fg font-body">
         <div className="grain" />
-        <DataPulse side="left" />
-        <DataPulse side="right" />
         <Navbar name={settings.name} />
         {children}
       </body>

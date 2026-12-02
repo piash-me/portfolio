@@ -25,8 +25,8 @@ module.exports = {
         bad: 'var(--bad)',
       },
       fontFamily: {
-        display: ['"Space Grotesk"', 'Inter', 'sans-serif'],
-        body: ['Inter', 'system-ui', 'sans-serif'],
+        display: ['"Bricolage Grotesque"', '"Plus Jakarta Sans"', 'sans-serif'],
+        body: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'monospace'],
       },
     },

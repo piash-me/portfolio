@@ -7,21 +7,20 @@ export type SkillCategory = {
 };
 
 export const fallbackSkills: SkillCategory[] = [
-  { label: 'Operations', colorHex: 'var(--series-1)', skills: [
-    { name: 'Last-Mile Delivery Ops', level: 95 }, { name: 'OTD & SLA Management', level: 92 },
-    { name: 'Rider/3PL Coordination', level: 90 }, { name: 'Root Cause Analysis', level: 85 },
+  { label: 'Last-Mile & Fleet Operations', colorHex: 'var(--series-1)', skills: [
+    { name: 'E-commerce & Last-Mile Operations', level: 80 }, { name: 'Quick-Commerce Operations', level: 80 }, { name: 'Fleet Planning & Management', level: 80 }, { name: 'Driver & Fleet Utilization', level: 80 }, { name: '3PL Operations', level: 80 }, { name: 'Routing & Dispatch Optimization', level: 80 },
   ]},
-  { label: 'Data Analysis Applied to Ops', colorHex: 'var(--series-2)', skills: [
-    { name: 'Data Visualization & Dashboarding', level: 85 }, { name: 'Excel (Pivot Tables)', level: 92 },
-    { name: 'Power BI', level: 70 }, { name: 'SQL', level: 45 },
+  { label: 'Planning & Performance', colorHex: 'var(--series-2)', skills: [
+    { name: 'Operations Planning & Optimization', level: 80 }, { name: 'Capacity & Demand Planning', level: 80 }, { name: 'SLA & Delivery Performance Management', level: 80 }, { name: 'Serviceability & Geofencing', level: 80 }, { name: 'Root Cause Analysis', level: 80 },
   ]},
-  { label: 'Automation & AI', colorHex: 'var(--series-3)', skills: [
-    { name: 'ChatGPT / AI Tools', level: 80 }, { name: 'Google Bard', level: 70 },
-    { name: 'Cyber Security Awareness', level: 75 }, { name: 'Python', level: 35 },
+  { label: 'Projects & Systems', colorHex: 'var(--series-3)', skills: [
+    { name: 'Project Implementation', level: 80 }, { name: 'Business Requirements & Process Design', level: 80 }, { name: 'UAT & System Validation', level: 80 }, { name: 'Operational Transformation', level: 80 }, { name: 'Process Optimization & Continuous Improvement', level: 80 },
   ]},
-  { label: 'Leadership', colorHex: 'var(--series-4)', skills: [
-    { name: 'Team Leadership', level: 92 }, { name: 'Driver Performance Coaching', level: 88 },
-    { name: 'Cross-Functional Coordination', level: 85 },
+  { label: 'Analytics & Tools', colorHex: 'var(--series-4)', skills: [
+    { name: 'Operations Analytics & Reporting', level: 80 }, { name: 'Excel (Pivot Tables)', level: 80 }, { name: 'Power BI', level: 80 }, { name: 'SQL', level: 80 }, { name: 'Python', level: 80 }, { name: 'AI Tools', level: 80 },
+  ]},
+  { label: 'Leadership', colorHex: 'var(--series-1)', skills: [
+    { name: 'Team Leadership', level: 80 }, { name: 'Driver Performance Coaching', level: 80 }, { name: 'Cross-Functional Coordination', level: 80 },
   ]},
 ];
 

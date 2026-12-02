@@ -38,72 +38,7 @@ function useTypingEffect(words: string[], typingSpeed = 55, pauseTime = 1400) {
   return text;
 }
 
-function useCountUp(target: number, duration = 1600) {
-  const [value, setValue] = useState(0);
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const obs = new IntersectionObserver(([entry]) => entry.isIntersecting && setVisible(true), { threshold: 0.4 });
-    if (ref.current) obs.observe(ref.current);
-    return () => obs.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!visible) return;
-    let start: number | null = null;
-    const step = (ts: number) => {
-      if (!start) start = ts;
-      const progress = Math.min((ts - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setValue(Math.floor(eased * target));
-      if (progress < 1) requestAnimationFrame(step);
-      else setValue(target);
-    };
-    requestAnimationFrame(step);
-  }, [visible, target, duration]);
-
-  return [ref, value] as const;
-}
-
 const NODE_COUNT = 7;
-
-function SignalPath() {
-  return (
-    <div className="relative w-full max-w-2xl h-20 mx-auto mt-10 select-none">
-      <svg viewBox="0 0 700 60" className="w-full h-full overflow-visible">
-        <defs>
-          <linearGradient id="pathGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" style={{ stopColor: 'var(--series-1)' }} />
-            <stop offset="55%" style={{ stopColor: 'var(--series-1)' }} />
-            <stop offset="100%" style={{ stopColor: 'var(--series-2)' }} />
-          </linearGradient>
-        </defs>
-        {Array.from({ length: NODE_COUNT - 1 }).map((_, i) => {
-          const x1 = 30 + i * (640 / (NODE_COUNT - 1));
-          const x2 = 30 + (i + 1) * (640 / (NODE_COUNT - 1));
-          const isDataSegment = i >= NODE_COUNT - 3;
-          return (
-            <line key={i} x1={x1} y1="30" x2={x2} y2="30" stroke="url(#pathGrad)" strokeWidth={1.5}
-              strokeDasharray={isDataSegment ? '4 5' : '0'} opacity={0.6} className="signal-line"
-              style={{ animationDelay: `${i * 0.18}s` }} />
-          );
-        })}
-        {Array.from({ length: NODE_COUNT }).map((_, i) => {
-          const x = 30 + i * (640 / (NODE_COUNT - 1));
-          const isData = i >= NODE_COUNT - 3;
-          return (
-            <circle key={i} cx={x} cy="30" r={isData ? 4 : 5} className="signal-node" style={{ fill: isData ? 'var(--series-2)' : 'var(--series-1)', animationDelay: `${i * 0.18}s` }} />
-          );
-        })}
-      </svg>
-      <div className="flex justify-between text-[10px] font-mono tracking-wider text-fg-muted mt-1 px-1 select-none">
-        <span>ROUTES · SLA · FLEET</span>
-        <span style={{ color: 'color-mix(in srgb, var(--fg) 75%, transparent)' }}>SIGNAL · INSIGHT · SCALE</span>
-      </div>
-    </div>
-  );
-}
 
 const professions = [
   { title: 'Data Analyst', icon: BarChart3, color: 'var(--series-2)', desc: 'Turns operational numbers — OTD, CPD/CPO, rider utilization — into dashboards and decisions.' },
@@ -111,81 +46,15 @@ const professions = [
   { title: 'Process Improver', icon: Bot, color: 'var(--series-3)', desc: 'Finds root causes and builds repeatable fixes, automating what used to be manual reporting.' },
 ];
 
-function RoleOrbit3D() {
-  const icons = [
-    { Icon: Truck, color: 'var(--series-1)', offset: 0 },
-    { Icon: BarChart3, color: 'var(--series-2)', offset: 120 },
-    { Icon: Bot, color: 'var(--series-3)', offset: 240 },
-  ];
-  return (
-    <div className="absolute inset-0 flex items-center justify-center pointer-events-none -z-10" style={{ perspective: 600 }}>
-      <div className="role-orbit-spin relative w-44 h-44" style={{ transformStyle: 'preserve-3d' }}>
-        {icons.map(({ Icon, color, offset }, i) => (
-          <div key={i} className="absolute inset-0 flex items-center justify-center" style={{ transform: `rotateY(${offset}deg) translateZ(90px)` }}>
-            <Icon size={26} style={{ color }} className="opacity-40" />
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function ProfessionFlip() {
-  const [index, setIndex] = useState(0);
-  const [flipped, setFlipped] = useState(false);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setFlipped(true);
-      setTimeout(() => {
-        setIndex((i) => (i + 1) % professions.length);
-        setFlipped(false);
-      }, 500);
-    }, 3200);
-    return () => clearInterval(interval);
-  }, []);
-
-  const p = professions[index];
-  const Icon = p.icon;
-
-  return (
-    <div className="relative flex flex-col items-center">
-      <RoleOrbit3D />
-      <div className="w-full max-w-[320px]" style={{ perspective: 1000 }}>
-        <div
-          className="glass rounded-2xl px-7 py-5 text-center"
-          style={{
-            transform: flipped ? 'rotateX(-100deg)' : 'rotateX(0deg)',
-            opacity: flipped ? 0 : 1,
-            transformOrigin: 'top center',
-            transition: 'transform 0.5s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.4s ease',
-            transformStyle: 'preserve-3d',
-          }}
-        >
-          <div className="flex items-center justify-center gap-2.5">
-            <Icon size={18} style={{ color: p.color }} />
-            <h3 className="text-fg font-semibold text-sm m-0">{p.title}</h3>
-          </div>
-          <p className="text-fg-muted text-xs leading-relaxed mt-2 m-0">{p.desc}</p>
-        </div>
-      </div>
-      <div className="flex gap-1.5 mt-3.5">
-        {professions.map((_, i) => (
-          <span key={i} className="w-1.5 h-1.5 rounded-full transition-colors" style={{ background: i === index ? 'rgb(var(--accent-rgb))' : 'var(--hairline-strong)' }} />
-        ))}
-      </div>
-    </div>
-  );
-}
-
 // Skills come from Sanity without an icon field (component references can't be
 // stored in a CMS), so a category's display icon is inferred from its label.
 function iconForSkillLabel(label: string) {
   const l = label.toLowerCase();
-  if (l.includes('data') || l.includes('bi') || l.includes('analy')) return BarChart3;
-  if (l.includes('automat') || l.includes('ai')) return Bot;
+  if (l.includes('analytic') || l.includes('data')) return BarChart3;
+  if (l.includes('project') || l.includes('system')) return Bot;
   if (l.includes('lead') || l.includes('team')) return Users;
   if (l.includes('operat') || l.includes('delivery') || l.includes('fleet')) return Truck;
+  if (l.includes('planning') || l.includes('performance')) return BarChart3;
   return Sparkles;
 }
 
@@ -256,17 +125,17 @@ export default function HomePage() {
             <p className="mt-4 text-fg-muted max-w-xl leading-relaxed mx-auto md:mx-0">
               {settings.heroSubtext}
             </p>
-            <div className="flex flex-wrap justify-center md:justify-start gap-4 mt-8">
-              <a href={settings.cvUrl || '/cv.pdf'} download className="flex items-center gap-2 px-6 py-3 rounded-full bg-btn-primary text-btn-primary-fg font-medium text-sm hover:brightness-110 transition-colors">
+            <div className="flex flex-wrap justify-center md:justify-start gap-3 mt-8">
+              <a href={settings.cvUrl || '/cv.pdf'} download className="flex items-center gap-2 px-5 py-3 rounded-full bg-btn-primary text-btn-primary-fg font-medium text-sm hover:brightness-110 transition-colors">
                 <Download size={16} /> Download CV
               </a>
-              <a href="#projects" className="flex items-center gap-2 px-6 py-3 rounded-full border border-hairline text-sm hover:border-accent/50 hover:text-accent-ink transition-colors">
+              <a href="#projects" className="flex items-center gap-2 px-5 py-3 rounded-full border border-hairline text-sm hover:border-accent/50 hover:text-accent-ink transition-colors">
                 View Projects <ArrowRight size={16} />
               </a>
-              <button type="button" onClick={() => openMail(settings.email)} className="flex items-center gap-2 px-6 py-3 rounded-full border border-hairline text-sm hover:border-accent/50 hover:text-accent-ink transition-colors">
+              <button type="button" onClick={() => openMail(settings.email)} className="flex items-center gap-2 px-5 py-3 rounded-full border border-hairline text-sm hover:border-accent/50 hover:text-accent-ink transition-colors">
                 <Mail size={16} /> Send me a mail
               </button>
-              <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-6 py-3 rounded-full border border-hairline text-sm hover:border-accent/50 hover:text-accent-ink transition-colors">
+              <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-5 py-3 rounded-full border border-hairline text-sm hover:border-accent/50 hover:text-accent-ink transition-colors">
                 <MessageCircle size={16} /> WhatsApp
               </a>
             </div>
@@ -280,33 +149,10 @@ export default function HomePage() {
               <div className="relative w-full h-full rounded-[2rem] glass overflow-hidden flex items-center justify-center">
                 <Image src={settings.photoUrl || '/photo.jpg'} alt={settings.name} fill className="object-cover object-[50%_20%]" priority sizes="(min-width: 640px) 256px, 224px" />
               </div>
-              <div className="absolute -bottom-3 -right-3 px-3.5 py-1.5 rounded-full bg-btn-primary text-btn-primary-fg mono-font text-[10px] font-semibold shadow-lg">
-                {settings.badgeText}
-              </div>
             </div>
           </div>
         </div>
 
-        <div className="w-full flex justify-center relative z-10">
-          <SignalPath />
-        </div>
-        <div className="mt-8 relative z-10 text-center">
-          <p className="mono-font text-[10px] tracking-[0.25em] text-fg-faint mb-3 select-none">WHAT THIS LOOKS LIKE DAY TO DAY</p>
-          <ProfessionFlip />
-        </div>
-      </section>
-
-      {/* STATS */}
-      <section className="max-w-5xl mx-auto px-6 py-16 grid grid-cols-2 md:grid-cols-4 gap-6">
-        {(settings.stats || []).map((s) => {
-          const [ref, value] = useCountUp(s.value);
-          return (
-            <div key={s.label} ref={ref} className="text-center glass rounded-2xl py-8">
-              <p className="mono-font text-3xl sm:text-4xl font-semibold text-fg">{value}{s.suffix}</p>
-              <p className="text-xs text-fg-muted mt-2 tracking-wide">{s.label}</p>
-            </div>
-          );
-        })}
       </section>
 
       {/* ABOUT */}
@@ -402,7 +248,7 @@ export default function HomePage() {
       <footer id="contact" className="max-w-4xl mx-auto px-6 py-24 text-center border-t border-hairline">
         <Database className="mx-auto mb-4 text-accent-ink" size={28} />
         <h2 className="display-font text-2xl sm:text-3xl text-fg mb-3">Let&apos;s talk about improving operations with data.</h2>
-        <p className="text-fg-muted text-sm max-w-md mx-auto mb-10">Open to Operations, Data Analyst, and Business Intelligence opportunities.</p>
+        <p className="text-fg-muted text-sm max-w-md mx-auto mb-10">Open to operations, planning, project and analytics opportunities.</p>
 
         <div className="flex flex-wrap justify-center gap-3 mb-8">
           <button type="button" onClick={() => openMail(settings.email)}
