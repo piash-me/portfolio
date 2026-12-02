@@ -3,13 +3,13 @@
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { openMail, whatsappUrl } from '@/lib/contact';
+import { capabilities } from '@/lib/capabilities';
 import Link from 'next/link';
 import { getProjects, projects as fallbackProjects, type Project } from '@/lib/projects';
 import { getSiteSettings, fallbackSiteSettings, type SiteSettings } from '@/lib/siteSettings';
-import { getSkills, fallbackSkills, type SkillCategory } from '@/lib/skills';
 import {
-  ArrowRight, Download, Mail, Truck, BarChart3, Bot, Users, Database, Sparkles,
-  Github, Linkedin, ExternalLink, Check, MapPin, Facebook, Instagram,
+  ArrowRight, Download, Mail, Truck, BarChart3, Users, Database, Sparkles, Layers, Gauge, Zap, Workflow, Search,
+  Github, Linkedin, ExternalLink, MapPin, Facebook, Instagram,
   Twitter, MessageCircle, Youtube, Music2, Link2, MessageSquare, Send, Palette, Image as ImageIcon, BookOpen,
 } from 'lucide-react';
 
@@ -40,22 +40,22 @@ function useTypingEffect(words: string[], typingSpeed = 55, pauseTime = 1400) {
 
 const NODE_COUNT = 7;
 
-const professions = [
-  { title: 'Data Analyst', icon: BarChart3, color: 'var(--series-2)', desc: 'Turns operational numbers — OTD, CPD/CPO, rider utilization — into dashboards and decisions.' },
-  { title: 'Operations Leader', icon: Truck, color: 'var(--series-1)', desc: 'Applies that skill inside last-mile operations — fleets, SLAs, rider performance, nationwide.' },
-  { title: 'Process Improver', icon: Bot, color: 'var(--series-3)', desc: 'Finds root causes and builds repeatable fixes, automating what used to be manual reporting.' },
-];
-
 // Skills come from Sanity without an icon field (component references can't be
 // stored in a CMS), so a category's display icon is inferred from its label.
-function iconForSkillLabel(label: string) {
-  const l = label.toLowerCase();
-  if (l.includes('analytic') || l.includes('data')) return BarChart3;
-  if (l.includes('project') || l.includes('system')) return Bot;
-  if (l.includes('lead') || l.includes('team')) return Users;
-  if (l.includes('operat') || l.includes('delivery') || l.includes('fleet')) return Truck;
-  if (l.includes('planning') || l.includes('performance')) return BarChart3;
-  return Sparkles;
+function iconForCapability(icon: string) {
+  switch (icon) {
+    case 'truck': return Truck;
+    case 'fleet': return Users;
+    case 'plan': return Layers;
+    case 'sla': return Gauge;
+    case 'map': return MapPin;
+    case 'bolt': return Zap;
+    case 'project': return Workflow;
+    case 'search': return Search;
+    case 'chart': return BarChart3;
+    case 'lead': return Users;
+    default: return Sparkles;
+  }
 }
 
 // Same idea for social links — the platform name picked in the admin panel maps to an icon.
@@ -80,13 +80,11 @@ function iconForPlatform(platform: string) {
 
 export default function HomePage() {
   const [settings, setSettings] = useState<SiteSettings>(fallbackSiteSettings);
-  const [skills, setSkills] = useState<SkillCategory[]>(fallbackSkills);
   const [projects, setProjects] = useState<Project[]>(fallbackProjects);
   const [activeCategory, setActiveCategory] = useState('All');
 
   useEffect(() => {
     getSiteSettings().then(setSettings);
-    getSkills().then(setSkills);
     getProjects().then(setProjects);
   }, []);
 
@@ -113,13 +111,13 @@ export default function HomePage() {
           <div className="absolute bottom-1/4 right-1/4 w-72 h-72 rounded-full blur-[110px] float-slow hero-glow" style={{ background: 'color-mix(in srgb, rgb(var(--accent-soft-rgb)) 25%, transparent)', animationDelay: '2s' }} />
         </div>
 
-        <div className="relative z-10 grid md:grid-cols-[1.3fr_0.7fr] items-center gap-10 max-w-5xl fade-up text-center md:text-left">
+        <div className="relative z-10 grid md:grid-cols-[1.4fr_0.6fr] items-center gap-10 max-w-6xl fade-up text-center md:text-left">
           <div>
             <p className="mono-font text-xs tracking-[0.3em] text-accent-ink mb-4 select-none">{settings.heroEyebrow}</p>
             <h1 className="display-font text-4xl sm:text-6xl font-semibold leading-tight text-fg">
               {headlinePlain}{headlineGrad && <span className="grad-text">{headlineGrad}</span>}{headlineAfter}
             </h1>
-            <p className="mt-5 text-lg text-fg-muted h-7">
+            <p className="mt-5 text-base sm:text-lg text-fg-muted min-h-[2.75rem] sm:min-h-[1.75rem] leading-snug" aria-live="off">
               {typedRole}<span className="inline-block w-[2px] h-5 bg-accent ml-1 align-middle animate-pulse" />
             </p>
             <p className="mt-4 text-fg-muted max-w-xl leading-relaxed mx-auto md:mx-0">
@@ -141,8 +139,8 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="flex justify-center md:justify-end">
-            <div className="relative w-56 h-56 sm:w-64 sm:h-64">
+          <div className="flex justify-center md:justify-end order-first md:order-last">
+            <div className="relative w-52 sm:w-64 h-56 sm:w-64 sm:h-64">
               <div className="absolute -inset-3 rounded-[2rem] blur-2xl photo-glow" style={{ background: 'linear-gradient(135deg, rgb(var(--accent-rgb)), rgb(var(--accent-soft-rgb)))' }} />
               <div className="absolute -inset-1.5 rounded-[2.25rem] photo-ring" style={{ border: '1.5px solid rgb(var(--accent-rgb))' }} />
               <div className="absolute -inset-1.5 rounded-[2.25rem] photo-ring-dark" style={{ border: '1.5px solid transparent' }} />
@@ -156,7 +154,7 @@ export default function HomePage() {
       </section>
 
       {/* ABOUT */}
-      <section id="about" className="max-w-4xl mx-auto px-6 py-24">
+      <section id="about" className="max-w-4xl mx-auto px-6 py-24 scroll-mt-16">
         <p className="mono-font text-xs tracking-[0.3em] text-accent-ink mb-3">ABOUT</p>
         <h2 className="display-font text-3xl sm:text-4xl text-fg mb-12">{settings.aboutHeadline}</h2>
         <div className="relative pl-8 border-l border-hairline space-y-10">
@@ -177,26 +175,20 @@ export default function HomePage() {
         )}
       </section>
 
-      {/* SKILLS */}
-      <section id="skills" className="max-w-5xl mx-auto px-6 py-24">
+      {/* CAPABILITIES */}
+      <section id="skills" className="max-w-5xl mx-auto px-6 py-24 scroll-mt-16">
         <p className="mono-font text-xs tracking-[0.3em] text-accent-ink mb-3">CAPABILITIES</p>
-        <h2 className="display-font text-3xl sm:text-4xl text-fg mb-12">Operational depth, analytical range.</h2>
-        <div className="grid sm:grid-cols-2 gap-6">
-          {skills.map((group) => {
-            const Icon = iconForSkillLabel(group.label);
+        <h2 className="display-font text-3xl sm:text-4xl text-fg mb-12">What I bring to an operation.</h2>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {capabilities.map((c) => {
+            const Icon = iconForCapability(c.icon);
             return (
-              <div key={group.label} className="rounded-2xl glass p-6">
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-9 h-9 rounded-lg flex items-center justify-center" style={{ backgroundColor: `color-mix(in srgb, ${group.colorHex} 14%, transparent)` }}>
-                    <Icon size={18} style={{ color: group.colorHex }} />
-                  </div>
-                  <h3 className="text-fg font-medium">{group.label}</h3>
+              <div key={c.title} className="rounded-2xl glass p-6 hover:border-accent/40 border border-transparent transition-colors">
+                <div className="w-10 h-10 rounded-lg flex items-center justify-center mb-4 bg-accent/15">
+                  <Icon size={20} className="text-accent-ink" />
                 </div>
-                <ul className="flex flex-wrap gap-2">
-                  {(group.skills || []).map((sk) => (
-                    <li key={sk.name} className="px-3 py-1.5 rounded-full border border-hairline text-xs text-fg-muted">{sk.name}</li>
-                  ))}
-                </ul>
+                <h3 className="text-fg font-semibold mb-1.5">{c.title}</h3>
+                <p className="text-sm text-fg-muted leading-relaxed">{c.description}</p>
               </div>
             );
           })}
@@ -204,7 +196,7 @@ export default function HomePage() {
       </section>
 
       {/* PROJECTS */}
-      <section id="projects" className="max-w-5xl mx-auto px-6 py-24">
+      <section id="projects" className="max-w-5xl mx-auto px-6 py-24 scroll-mt-16">
         <p className="mono-font text-xs tracking-[0.3em] text-accent-ink mb-3">PROJECTS</p>
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
           <h2 className="display-font text-3xl sm:text-4xl text-fg">Work that moved real numbers.</h2>
@@ -274,6 +266,9 @@ export default function HomePage() {
             );
           })}
         </div>
+        <p className="mt-10 text-xs text-fg-faint max-w-md mx-auto leading-relaxed">
+          Designed and built by me with Next.js, Tailwind, Sanity and Vercel. Curious how? Just send me a message and I&apos;ll walk you through it.
+        </p>
       </footer>
     </main>
   );

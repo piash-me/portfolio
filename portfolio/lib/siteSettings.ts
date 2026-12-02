@@ -62,7 +62,7 @@ export const fallbackSiteSettings: SiteSettings = {
   company: 'Al-Dawaa Medical Services Co.',
   heroEyebrow: 'E-COMMERCE OPERATIONS & PLANNING',
   heroHeadline: 'Building efficient, |data-driven operations| at scale.',
-  heroSubtext: 'E-commerce Operations & Planning professional at Al-Dawaa Medical Services Co., turning last-mile, fleet and 3PL complexity into reliable, scalable delivery.',
+  heroSubtext: "I started on the road as a delivery driver, and now I lead e-commerce last-mile operations across Saudi Arabia. I like the messy problems: routing, capacity, SLAs, processes that break at 6 pm. Then I build the tools and systems that fix them. Curious by default, practical by habit.",
   roleTags: [
     'Last-Mile & Fleet Operations',
     'Operations Planning & Optimization',
