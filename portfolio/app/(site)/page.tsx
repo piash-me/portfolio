@@ -238,7 +238,7 @@ export default function HomePage() {
           Open to operations, planning, project and analytics opportunities.
         </p>
 
-        <div className="flex justify-center gap-3 mb-10">
+        <div className="flex justify-center gap-3">
           <button type="button" onClick={() => openMail(settings.email)} title="Email" aria-label="Send me a mail"
             className="w-11 h-11 rounded-full border border-hairline flex items-center justify-center text-fg-muted hover:text-accent-ink hover:border-accent transition-colors">
             <Mail size={18} />
@@ -254,9 +254,6 @@ export default function HomePage() {
           })}
         </div>
 
-        <p className="text-xs text-fg-faint">
-          Designed and built by me with Next.js, Tailwind and Vercel.
-        </p>
       </footer>
     </main>
   );
