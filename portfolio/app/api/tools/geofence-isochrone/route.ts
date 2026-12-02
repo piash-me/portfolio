@@ -51,7 +51,9 @@ export async function GET(req: NextRequest) {
 
 async function fromORS(lat: number, lng: number, km: number, profile: string, smoothing: number, key?: string) {
   if (!key) throw new Error('No OpenRouteService API key configured (set ORS_API_KEY in Vercel)');
-  const r = await fetch(`https://api.openrouteservice.org/v2/isochrones/${profile}`, {
+  // ORS retired api.openrouteservice.org in favor of api.heigit.org (shut off
+  // Sept 28, 2026) — https://ask.openrouteservice.org/t/.../7912
+  const r = await fetch(`https://api.heigit.org/openrouteservice/v2/isochrones/${profile}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: key },
     body: JSON.stringify({ locations: [[lng, lat]], range: [km * 1000], range_type: 'distance', smoothing, area_units: 'km' })

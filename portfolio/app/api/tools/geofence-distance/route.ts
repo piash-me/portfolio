@@ -51,7 +51,9 @@ export async function GET(req: NextRequest) {
 
 async function orsDistance([lat1, lng1]: [number, number], [lat2, lng2]: [number, number], profile: string, key?: string) {
   if (!key) throw new Error('No OpenRouteService API key configured');
-  const r = await fetch(`https://api.openrouteservice.org/v2/directions/${profile}`, {
+  // ORS retired api.openrouteservice.org in favor of api.heigit.org (shut off
+  // Sept 28, 2026) — https://ask.openrouteservice.org/t/.../7912
+  const r = await fetch(`https://api.heigit.org/openrouteservice/v2/directions/${profile}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: key },
     body: JSON.stringify({ coordinates: [[lng1, lat1], [lng2, lat2]] })
