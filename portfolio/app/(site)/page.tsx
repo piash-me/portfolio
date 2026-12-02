@@ -141,7 +141,7 @@ export default function HomePage() {
               <div className="absolute -inset-1.5 rounded-[2.25rem] photo-ring" style={{ border: '1.5px solid rgb(var(--accent-rgb))' }} />
               <div className="absolute -inset-1.5 rounded-[2.25rem] photo-ring-dark" style={{ border: '1.5px solid transparent' }} />
               <div className="relative w-full h-full rounded-[2rem] glass overflow-hidden flex items-center justify-center">
-                <Image src={settings.photoUrl || '/photo.jpg'} alt={settings.name} fill className="object-cover object-[50%_20%]" priority sizes="(min-width: 640px) 256px, 224px" />
+                <Image src={'/photo-v2.jpg'} alt={settings.name} fill className="object-cover object-[50%_20%]" priority sizes="(min-width: 640px) 256px, 224px" />
               </div>
             </div>
           </div>
