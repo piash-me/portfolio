@@ -1,6 +1,6 @@
 ---
 title: [DEMO] Power BI Dashboard Example
-category: Analytics
+category: BI
 tag: Power BI
 status: Live
 featured: false

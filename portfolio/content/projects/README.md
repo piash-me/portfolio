@@ -19,7 +19,7 @@ to make it real, or delete the file to remove it from the site.
 ## Categories (the filter buttons on the site)
 
 `category` can be any word. Buttons appear automatically for every category in use.
-Suggested: `Python`, `Analytics`, `Operations`, `Web`. A `Python` button shows up as soon as
+Suggested: `Python`, `BI`, `Operations`, `Web`. A `Python` button shows up as soon as
 one project has `category: Python`.
 
 ## Linking to the work
