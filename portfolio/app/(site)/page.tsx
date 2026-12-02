@@ -9,7 +9,7 @@ import Link from 'next/link';
 import { getProjects, projects as fallbackProjects, type Project } from '@/lib/projects';
 import { getSiteSettings, fallbackSiteSettings, type SiteSettings } from '@/lib/siteSettings';
 import {
-  ArrowRight, Download, Mail, Truck, BarChart3, Users, Database, Sparkles, Layers, Gauge, Zap, Workflow, Search, Car, Handshake,
+  ArrowRight, Download, Mail, Truck, BarChart3, Users, Sparkles, Layers, Gauge, Zap, Workflow, Search, Car, Handshake,
   Github, Linkedin, ExternalLink, MapPin, Facebook, Instagram,
   Twitter, MessageCircle, Youtube, Music2, Link2, MessageSquare, Send, Palette, Image as ImageIcon, BookOpen,
 } from 'lucide-react';
@@ -129,9 +129,9 @@ export default function HomePage() {
               <a href={settings.cvUrl || '/cv.pdf'} download className="flex items-center gap-2 px-5 py-3 rounded-full bg-btn-primary text-btn-primary-fg font-medium text-sm hover:brightness-110 transition-colors">
                 <Download size={16} /> Download CV
               </a>
-              <a href="#projects" className="flex items-center gap-2 px-5 py-3 rounded-full border border-hairline text-sm hover:border-accent/50 hover:text-accent-ink transition-colors">
-                View Projects <ArrowRight size={16} />
-              </a>
+              <button type="button" onClick={() => openMail(settings.email)} className="flex items-center gap-2 px-5 py-3 rounded-full border border-hairline-strong text-sm hover:border-accent hover:text-accent-ink transition-colors">
+                <Mail size={16} /> Send me a mail
+              </button>
             </div>
           </div>
 
@@ -195,7 +195,7 @@ export default function HomePage() {
       <section id="projects" className="max-w-5xl mx-auto px-6 py-24 scroll-mt-16">
         <p className="mono-font text-xs tracking-[0.3em] text-accent-ink mb-3">PROJECTS</p>
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
-          <h2 className="display-font text-3xl sm:text-4xl text-fg">Work that moved real numbers.</h2>
+          <h2 className="display-font text-3xl sm:text-4xl text-fg">Selected work.</h2>
           <div className="flex gap-2 flex-wrap">
             {categories.map((c) => (
               <button key={c} onClick={() => setActiveCategory(c)}
@@ -233,37 +233,37 @@ export default function HomePage() {
       </section>
 
       {/* CONTACT */}
-      <footer id="contact" className="max-w-4xl mx-auto px-6 py-24 text-center border-t border-hairline">
-        <Database className="mx-auto mb-4 text-accent-ink" size={28} />
-        <h2 className="display-font text-2xl sm:text-3xl text-fg mb-3">Let&apos;s talk about improving operations with data.</h2>
-        <p className="text-fg-muted text-sm max-w-md mx-auto mb-10">Open to operations, planning, project and analytics opportunities.</p>
+      <footer id="contact" className="max-w-3xl mx-auto px-6 pt-20 pb-14 text-center border-t border-hairline scroll-mt-16">
+        <h2 className="display-font text-3xl sm:text-4xl text-fg mb-3">Let&apos;s talk.</h2>
+        <p className="text-fg-muted text-sm sm:text-base max-w-md mx-auto mb-8">
+          Open to operations, planning, project and analytics opportunities.
+        </p>
 
-        <div className="flex flex-wrap justify-center gap-3 mb-8">
+        <div className="flex flex-col sm:flex-row justify-center gap-3 mb-10 max-w-xs sm:max-w-none mx-auto">
           <button type="button" onClick={() => openMail(settings.email)}
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-btn-primary text-btn-primary-fg font-medium text-sm hover:brightness-110 transition-colors">
+            className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-btn-primary text-btn-primary-fg font-medium text-sm hover:brightness-110 transition">
             <Mail size={16} /> Send me a mail
           </button>
           <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-hairline-strong text-fg font-medium text-sm hover:border-accent hover:text-accent-ink transition-colors">
-            <MessageCircle size={16} /> Chat on WhatsApp
+            className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full border border-hairline-strong text-fg font-medium text-sm hover:border-accent hover:text-accent-ink transition-colors">
+            <MessageCircle size={16} /> WhatsApp
           </a>
         </div>
 
-        <div className="flex flex-wrap justify-center gap-4 mb-8">
-          <span className="flex items-center gap-2 px-5 py-2.5 rounded-full glass text-sm text-fg-muted"><MapPin size={15} /> {settings.location}</span>
-        </div>
-        <div className="flex flex-wrap justify-center gap-5 text-fg-muted">
+        <div className="flex justify-center gap-3 mb-10">
           {[...(settings.socialLinks || []).filter((l) => l.platform !== 'WhatsApp'), ...((settings.socialLinks || []).some((l) => l.platform === 'GitHub') ? [] : [{ platform: 'GitHub' as const, url: 'https://github.com/piash-me' }])].map((link) => {
             const Icon = iconForPlatform(link.platform);
             return (
-              <a key={link.platform + link.url} href={link.url} target="_blank" rel="noopener noreferrer" title={link.label || link.platform}>
-                <Icon size={18} className="hover:text-fg transition-colors" />
+              <a key={link.platform + link.url} href={link.url} target="_blank" rel="noopener noreferrer" title={link.label || link.platform} aria-label={link.label || link.platform}
+                className="w-11 h-11 rounded-full border border-hairline flex items-center justify-center text-fg-muted hover:text-accent-ink hover:border-accent transition-colors">
+                <Icon size={18} />
               </a>
             );
           })}
         </div>
-        <p className="mt-10 text-xs text-fg-faint max-w-md mx-auto leading-relaxed">
-          Designed and built by me with Next.js, Tailwind, Sanity and Vercel. Curious how? Just send me a message and I&apos;ll walk you through it.
+
+        <p className="text-xs text-fg-faint">
+          Designed and built by me with Next.js, Tailwind, Sanity and Vercel.
         </p>
       </footer>
     </main>
