@@ -288,6 +288,7 @@ select{cursor:pointer}
           <option value="here">HERE Maps — free, 250,000 tx/month</option>
           <option value="tomtom">TomTom — free, 2,500 req/day</option>
           <option value="mapbox">Mapbox — free, 100,000 req/month</option>
+          <option value="google">Google Isochrones — Preview, pay-as-you-go ⚠️</option>
           <option value="custom">Custom API endpoint</option>
           <option value="none">None — switch to Linear/Circular</option>
         </select>
@@ -309,7 +310,8 @@ select{cursor:pointer}
       <a href="https://openrouteservice.org/dev/#/signup" target="_blank">OpenRouteService</a> ·
       <a href="https://developer.here.com/sign-up" target="_blank">HERE Maps</a> ·
       <a href="https://developer.tomtom.com/user/register" target="_blank">TomTom</a> ·
-      <a href="https://account.mapbox.com/auth/signup/" target="_blank">Mapbox</a>
+      <a href="https://account.mapbox.com/auth/signup/" target="_blank">Mapbox</a> ·
+      <a href="https://console.cloud.google.com/apis/library/isochrones.googleapis.com" target="_blank">Google Isochrones (Preview)</a>
     </div>
   </div>
 </div>
@@ -596,7 +598,7 @@ async function getCoords(lat,lng,km,profile){
   const key=document.getElementById('apiKey').value.trim();
   const smooth=parseInt(document.getElementById('smoothing').value);
   if(geomType==='linear'||prov==='none')return circleCoords(lat,lng,km);
-  if(['ors','here','tomtom','mapbox'].includes(prov))
+  if(['ors','here','tomtom','mapbox','google'].includes(prov))
     return callProxyIsochrone(prov,lat,lng,km,profile,smooth,key);
   return circleCoords(lat,lng,km);
 }
@@ -890,7 +892,7 @@ async function valGetRoadDistance(){
   if(!valLastPoint||!valCurrentStore){el.innerHTML='Click the map or check a point first.';return;}
   const prov=document.getElementById('apiProvider').value;
   if(geomType==='linear'||prov==='none'){el.innerHTML='No routing provider configured (Linear/Circular mode) — switch to Route Distance in Step 3.';return;}
-  if(!['ors','here','tomtom','mapbox'].includes(prov)){el.innerHTML='Live check isn\'t available for a custom endpoint — use "Check vs Google" instead.';return;}
+  if(!['ors','here','tomtom','mapbox','google'].includes(prov)){el.innerHTML='Live check isn\'t available for a custom endpoint — use "Check vs Google" instead.';return;}
   const key=document.getElementById('apiKey').value.trim();
   el.innerHTML='Calling routing provider…';
   try{

@@ -37,6 +37,9 @@ export async function GET(req: NextRequest) {
       case 'mapbox':
         coordinates = await fromMapbox(lat, lng, km, key || process.env.MAPBOX_API_KEY);
         break;
+      case 'google':
+        coordinates = await fromGoogle(lat, lng, km, key || process.env.GOOGLE_MAPS_API_KEY);
+        break;
       default:
         return NextResponse.json({ error: 'Unknown provider: ' + provider }, { status: 400 });
     }
@@ -84,4 +87,39 @@ async function fromMapbox(lat: number, lng: number, km: number, key?: string) {
   if (!r.ok) throw new Error(`Mapbox ${r.status}: ${(await r.text()).slice(0, 200)}`);
   const d = await r.json();
   return d.features[0].geometry.coordinates[0];
+}
+
+// Google's Isochrones API is new (Preview, pre-GA as of mid-2026) and, like
+// Mapbox, takes a travel-TIME budget rather than a distance budget — so km
+// is converted to minutes with the same rough average-speed assumption used
+// for Mapbox above. Being Preview, Google's own docs warn behavior may still
+// change; validate results here before relying on them for real fences.
+async function fromGoogle(lat: number, lng: number, km: number, key?: string) {
+  if (!key) throw new Error('No Google Maps API key configured (set GOOGLE_MAPS_API_KEY in Vercel)');
+  const mins = Math.max(1, Math.round((km / 40) * 60));
+  const r = await fetch('https://isochrones.googleapis.com/v1/isochrones:generate', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-Goog-Api-Key': key,
+      'X-Goog-FieldMask': 'isochrone.geoJson'
+    },
+    body: JSON.stringify({
+      location: { latitude: lat, longitude: lng },
+      travelDuration: `${mins * 60}s`,
+      travelMode: 'DRIVE'
+    })
+  });
+  if (!r.ok) throw new Error(`Google Isochrones ${r.status}: ${(await r.text()).slice(0, 200)}`);
+  const d = await r.json();
+  const geo = d.isochrone?.geoJson;
+  if (!geo) throw new Error('Google Isochrones: no geoJson in response');
+  // geoJson is a bare geometry (Polygon or MultiPolygon), not a Feature.
+  if (geo.type === 'Polygon') return geo.coordinates[0];
+  if (geo.type === 'MultiPolygon') {
+    // Multiple disconnected pieces can happen near rivers/islands/highway-only
+    // stretches — take the ring with the most points as the main fence shape.
+    return geo.coordinates.map((poly: number[][][]) => poly[0]).sort((a: number[][], b: number[][]) => b.length - a.length)[0];
+  }
+  throw new Error(`Google Isochrones: unexpected geometry type ${geo.type}`);
 }
