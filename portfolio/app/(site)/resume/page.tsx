@@ -34,7 +34,7 @@ export default function ResumePage() {
             <button onClick={() => setPreviewOpen(true)} className="flex items-center gap-2 px-5 py-2.5 rounded-full glass text-sm text-fg-muted hover:text-fg transition-colors">
               <Eye size={15} /> Preview
             </button>
-            <a href={settings.cvUrl || '/cv.pdf'} download className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-btn-primary text-btn-primary-fg font-medium text-sm hover:brightness-110 transition-colors">
+            <a href="/cv.pdf" download="Mohammad_Piash_CV.pdf" className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-btn-primary text-btn-primary-fg font-medium text-sm hover:brightness-110 transition-colors">
               <Download size={15} /> Download CV
             </a>
           </div>
@@ -114,7 +114,7 @@ export default function ResumePage() {
               <X size={18} />
             </button>
             <p className="mono-font text-xs text-fg-muted mb-4">CV PREVIEW</p>
-            <iframe src={settings.cvUrl || '/cv.pdf'} className="w-full h-96 rounded-lg border border-hairline" title="CV preview" />
+            <iframe src="/cv.pdf" className="w-full h-96 rounded-lg border border-hairline" title="CV preview" />
           </div>
         </div>
       )}

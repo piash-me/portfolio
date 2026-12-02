@@ -126,7 +126,7 @@ export default function HomePage() {
               {settings.heroSubtext}
             </p>
             <div className="flex flex-wrap justify-center md:justify-start gap-3 mt-8">
-              <a href={settings.cvUrl || '/cv.pdf'} download className="flex items-center gap-2 px-5 py-3 rounded-full bg-btn-primary text-btn-primary-fg font-medium text-sm hover:brightness-110 transition-colors">
+              <a href="/cv.pdf" download="Mohammad_Piash_CV.pdf" className="flex items-center gap-2 px-5 py-3 rounded-full bg-btn-primary text-btn-primary-fg font-medium text-sm hover:brightness-110 transition-colors">
                 <Download size={16} /> Download CV
               </a>
               <button type="button" onClick={() => openMail(settings.email)} className="flex items-center gap-2 px-5 py-3 rounded-full border border-hairline-strong text-sm hover:border-accent hover:text-accent-ink transition-colors">
@@ -234,12 +234,16 @@ export default function HomePage() {
 
       {/* CONTACT */}
       <footer id="contact" className="max-w-3xl mx-auto px-6 pt-20 pb-14 text-center border-t border-hairline scroll-mt-16">
-        <h2 className="display-font text-3xl sm:text-4xl text-fg mb-3">Let&apos;s talk.</h2>
+        <h2 className="display-font text-3xl sm:text-4xl text-fg mb-3">Get in touch.</h2>
         <p className="text-fg-muted text-sm sm:text-base max-w-md mx-auto mb-8">
           Open to operations, planning, project and analytics opportunities.
         </p>
 
         <div className="flex justify-center gap-3 mb-10">
+          <button type="button" onClick={() => openMail(settings.email)} title="Email" aria-label="Send me a mail"
+            className="w-11 h-11 rounded-full border border-hairline flex items-center justify-center text-fg-muted hover:text-accent-ink hover:border-accent transition-colors">
+            <Mail size={18} />
+          </button>
           {[...(settings.socialLinks || []).filter((l) => l.platform !== 'WhatsApp'), ...((settings.socialLinks || []).some((l) => l.platform === 'GitHub') ? [] : [{ platform: 'GitHub' as const, url: 'https://github.com/piash-me' }]), { platform: 'WhatsApp' as const, url: whatsappUrl(), label: 'WhatsApp' }].map((link) => {
             const Icon = iconForPlatform(link.platform);
             return (
