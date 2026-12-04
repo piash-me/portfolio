@@ -62,7 +62,7 @@ async function open_(){const pw=$('pw').value;$('err').textContent='';if(!pw)ret
  catch(e){$('err').textContent='The report could not be loaded. Try again in a moment.';$('go').disabled=false;$('go').textContent='Open report';return}
  $('title').textContent=MAN.title||'Delivery performance report';
  const dd=x=>new Date(x).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}),left=Math.max(0,Math.ceil((Date.parse(PUB.expires)-Date.now())/864e5));
- $('meta').innerHTML=[MAN.range,'shared '+dd(PUB.created)].filter(Boolean).join(' · ')+` · <span class="exp">⏳ Auto-deletes on ${dd(PUB.expires)} (${left} day${left===1?'':'s'} left)</span>`;
+ $('meta').innerHTML=[MAN.range,'shared '+dd(PUB.created),MAN.version?'engine '+MAN.version:''].filter(Boolean).join(' · ')+` · <span class="exp">⏳ Auto-deletes on ${dd(PUB.expires)} (${left} day${left===1?'':'s'} left)</span>`;
  document.title=(MAN.title||'Delivery report')+' — Review';
  const groups=[['Reports',f=>f.kind==='file'],['Part files for review',f=>f.kind==='part']];
  $('dlp').innerHTML=groups.map(([g,fn])=>{const fs=MAN.files.filter(fn);return fs.length?`<div class="dlh">${g}</div>`+fs.map(f=>`<div class="dli" data-i="${f.i}"><div><b>${f.label}</b><span>${f.desc||''}</span></div><em>${fmt(f.size)}</em></div>`).join(''):''}).join('')+
