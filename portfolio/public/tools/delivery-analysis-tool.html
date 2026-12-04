@@ -45,6 +45,10 @@ iframe{width:100%;height:85vh;border:1px solid var(--line);border-radius:12px;ba
 .err{color:var(--bad)}
 footer{text-align:center;color:var(--ink2);font-size:12.5px;padding:10px 0 30px}footer a{color:var(--mag)}
 .hide{display:none!important}
+.rmap{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:6px;background:#FCFAFC}
+.rmh b{color:var(--char)}.rmb{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.rma{display:flex;gap:6px}
+.rmap.ok{border-color:var(--good);background:#F2FAF5}.rmap.ok #rmName{color:var(--good);font-weight:600}
+.mini{padding:6px 10px!important;font-size:12.5px!important;border-radius:8px!important;white-space:nowrap}
 .sh{display:grid;grid-template-columns:2fr 1fr 1.4fr 1.2fr;gap:12px;align-items:end}@media(max-width:900px){.sh{grid-template-columns:1fr 1fr}}
 .pwr{display:flex;gap:6px}.pwr input{flex:1;font:600 14px ui-monospace,Menlo,monospace!important;letter-spacing:.04em}
 .mini{padding:6px 10px!important;font-size:12.5px!important;border-radius:8px!important;white-space:nowrap}
@@ -60,9 +64,17 @@ footer{text-align:center;color:var(--ink2);font-size:12.5px;padding:10px 0 30px}
 
  <section class="card">
   <h2><span class="n">1</span> Import data</h2>
-  <div class="drop" id="drop"><b>Drop status list file(s) here</b> or click to browse<small>CSV or Excel · several files at once (e.g. one per week) · optional: region mapping file (Region, Store Code, City…) to add a Region filter</small>
+  <div class="drop" id="drop"><b>Drop status list file(s) here</b> or click to browse<small>CSV or Excel · several files at once (e.g. one per week)</small>
    <input type="file" id="fileIn" multiple accept=".csv,.xlsx,.xls" hidden></div>
   <div class="files" id="files"></div>
+  <div class="rmap" id="rmap">
+   <div class="rmh"><b>🗺 Region mapping</b> <span class="note">optional · adds the Region filter, region ranking and By_Region sheet</span></div>
+   <div class="rmb"><span id="rmName" class="note">No file — regions will show as “Unmapped”.</span>
+    <span class="rma"><button type="button" class="sec mini" id="rmPick">Choose file</button><button type="button" class="sec mini hide" id="rmDel" style="color:var(--bad)">Remove</button><button type="button" class="sec mini" id="rmTpl">⬇ Template</button></span></div>
+   <label class="chk" style="font-size:12.5px"><input type="checkbox" id="rmRem" checked> Remember this file on this device (stays in this browser only)</label>
+   <div class="note">Needs a <b>Store Code</b> (or Hub Code) column and a <b>Region</b> column; City and other columns are optional. One row per store.</div>
+   <input type="file" id="rmIn" accept=".csv,.xlsx,.xls" hidden>
+  </div>
   <details style="margin-top:14px"><summary class="note" style="cursor:pointer">Advanced settings (optional)</summary>
    <div class="grid" style="margin-top:10px">
     <label class="f">Prep cutoff (min before slot)<input type="number" id="sPrep" value="15" min="0"></label>
@@ -111,7 +123,7 @@ const Q=new URLSearchParams(location.search);
 const PYO=Q.get('pyodide')||'https://cdn.jsdelivr.net/pyodide/v0.27.7/full/', WHEELS=Q.get('wheels');
 // ---------- files
 let FILES=[];
-function fmt(b){return b>1e6?(b/1e6).toFixed(1)+' MB':(b/1e3).toFixed(0)+' KB'}
+function fmt(b){return b>1e6?(b/1e6).toFixed(1)+' MB':Math.max(1,Math.round(b/1e3))+' KB'}
 function drawFiles(){$('files').innerHTML=FILES.map((f,i)=>`<div class="file"><span>📄 ${f.name} <span class="note">· ${fmt(f.size)}</span></span><button onclick="FILES.splice(${i},1);drawFiles()">Remove</button></div>`).join('');
  $('runBtn').disabled=!FILES.length||busy;$('runNote').textContent=FILES.length?`${FILES.length} file(s) ready · ${fmt(FILES.reduce((s,f)=>s+f.size,0))}`:'Import at least one status list file first.'}
 function addFiles(list){for(const f of list){if(!/\.(csv|xlsx|xls)$/i.test(f.name))continue;if(!FILES.find(x=>x.name===f.name&&x.size===f.size))FILES.push(f)}drawFiles()}
@@ -119,6 +131,19 @@ const drop=$('drop');drop.onclick=()=>$('fileIn').click();$('fileIn').onchange=e
 ['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));
 ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
 drop.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
+// ---------- region mapping (kept separately; optional; can be remembered on this device)
+let RMAP=null;
+function rmDraw(){const ok=!!RMAP;$('rmap').classList.toggle('ok',ok);$('rmDel').classList.toggle('hide',!ok);
+ $('rmName').textContent=ok?`✓ ${RMAP.name} · ${fmt(RMAP.size)}${RMAP.saved?' · remembered':''}`:'No file — regions will show as “Unmapped”.'}
+async function rmSet(f){const buf=await f.arrayBuffer();RMAP={name:f.name,size:f.size,buf,saved:false};
+ if($('rmRem').checked){try{localStorage.setItem('dat_region_map',JSON.stringify({name:f.name,size:f.size,b64:enc64(buf)}));RMAP.saved=true}catch(e){}}
+ rmDraw()}
+(function(){try{const j=JSON.parse(localStorage.getItem('dat_region_map')||'null');if(j){const u=Uint8Array.from(atob(j.b64),c=>c.charCodeAt(0));RMAP={name:j.name,size:j.size,buf:u.buffer,saved:true}}}catch(e){}rmDraw()})();
+$('rmPick').onclick=()=>$('rmIn').click();$('rmIn').onchange=e=>{if(e.target.files[0])rmSet(e.target.files[0]);e.target.value=''};
+$('rmDel').onclick=()=>{RMAP=null;try{localStorage.removeItem('dat_region_map')}catch(e){}rmDraw()};
+$('rmRem').onchange=()=>{if(!$('rmRem').checked){try{localStorage.removeItem('dat_region_map')}catch(e){}if(RMAP)RMAP.saved=false;rmDraw()}else if(RMAP){rmSet(new File([RMAP.buf],RMAP.name))}};
+$('rmTpl').onclick=()=>{const csv='\ufeffRegion,Store Code,City,Hub Address\nEastern,P721,Dammam,\nEastern,1274,Khobar,\nCentral,P604,Riyadh,\n';
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='Region_Mapping_Template.csv';a.click()};
 // ---------- worker (Python engine)
 const STEPS=['Loading analysis engine','Reading files','Calculating KPIs','Building dashboard & reports'];
 let CUR=0;function steps(i,err){CUR=i;$('steps').innerHTML=STEPS.map((s,j)=>`<div class="st ${j<i?'ok':j===i?(err?'err':'on'):''}"><i></i>${s}${j===i&&err?' — '+err:''}</div>`).join('')}
@@ -193,7 +218,7 @@ c = {k: v for k, v in c.items() if k in engine.Settings.__dataclass_fields__}
 a = engine.DeliveryAnalysis(_B, engine.Settings(**c)).run()
 _A = a
 paths = reports.write_all(a, '/out', _B.file_log)
-json.dumps({'paths': paths, 'orders': int(len(a.o)), 'notes': a.notes, 'range': str(a.o['_ddate'].min().date()) + ' to ' + str(a.o['_ddate'].max().date())})
+json.dumps({'paths': paths, 'orders': int(len(a.o)), 'notes': a.notes, 'files': _B.file_log, 'mapped': int(a.o['Region'].ne('Unmapped').sum()), 'range': str(a.o['_ddate'].min().date()) + ' to ' + str(a.o['_ddate'].max().date())})
 \`);
     const r=JSON.parse(res);const out=[];
     for(const p of r.paths){const d=py.FS.readFile(p);out.push({name:p.split('/').pop(),buf:d.buffer})}
@@ -214,6 +239,7 @@ $('runBtn').onclick=async()=>{
  const mods=JSON.parse($('mods').textContent);
  w.onmessage=async e=>{const m=e.data;
   if(m.type==='ready'){steps(1);const files=[];for(const f of FILES){files.push({name:f.name.replace(/[^\w.\-]/g,'_'),buf:await f.arrayBuffer()})}
+    if(RMAP)files.push({name:'zz_region_map_'+RMAP.name.replace(/[^\w.\-]/g,'_'),buf:RMAP.buf.slice(0)});
     w.postMessage({type:'run',files,cfg:cfg()},files.map(f=>f.buf))}
   else if(m.type==='step'){steps(m.i)}
   else if(m.type==='log'){log(m.msg);if(/Building orders/.test(m.msg))steps(2);if(/Computing KPI/.test(m.msg))steps(3)}
@@ -245,6 +271,9 @@ function showResults(out,info,sec,first){
   $('xlBtn').disabled=true;$('xlBtn').textContent='Preparing…';worker.postMessage({type:'fullxl',name:XL.full})};
  if(!first)return;
  $('resInfo').textContent=`· ${info.orders.toLocaleString()} orders · ${info.range} · ${sec.toFixed(0)} s`;
+ if(RMAP){const rf=(info.files||[]).find(f=>f.File.startsWith('zz_region_map_'));const um=(info.notes||[]).find(n=>n.startsWith('Stores not in the region mapping'));
+  $('rmName').innerHTML=rf&&rf['Detected As']==='store'?`✓ ${RMAP.name} · ${info.mapped.toLocaleString()} of ${info.orders.toLocaleString()} orders mapped${um?` · <span class="err">${um.replace(/^Stores not in the region mapping file /,'unmapped stores ')}</span>`:''}`
+   :`<span class="err">${RMAP.name} was not recognised as a region mapping file — it needs Store Code and Region columns.</span>`}
  $('dlScope').textContent='Downloads cover: all data, default targets';
  $('resCard').classList.remove('hide');if(SHARE_OK){$('shareCard').classList.remove('hide');$('shTitle').value='Delivery performance · '+info.range.replace(' to ',' – ')}
  if(dashUrl){keepUrl=dashUrl;$('dash').src=dashUrl;$('dash').classList.remove('hide')}
