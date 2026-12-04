@@ -12,7 +12,8 @@ export async function generateStaticParams() {
     .map((p) => ({ slug: p.slug }));
 }
 
-export default async function RunToolPage({ params }: { params: { slug: string } }) {
+export default async function RunToolPage(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const projects = await getProjects();
   const project = projects.find((p) => p.slug === params.slug);
   if (!project) notFound();

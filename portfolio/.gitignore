@@ -27,9 +27,18 @@ yarn-error.log*
 .vscode/
 .idea/
 
-# Vercel
+# Vercel (old host)
 .vercel/
+
+# Cloudflare / OpenNext
+.open-next/
+.wrangler/
+.dev.vars
+cloudflare-env.d.ts
 
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local test storage for shared reports
+.report-store/
