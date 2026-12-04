@@ -8,5 +8,7 @@
   "observability": { "enabled": true },
   // Encrypted shared delivery reports (thepiash.com/r/<id>). Create the bucket once:
   //   npx wrangler r2 bucket create thepiash-reports
-  "r2_buckets": [{ "binding": "REPORTS", "bucket_name": "thepiash-reports" }]
+  "r2_buckets": [{ "binding": "REPORTS", "bucket_name": "thepiash-reports" }],
+  // Hard cap on stored reports (MB). Publishing stops when reached. R2 free tier = 10 GB.
+  "vars": { "REPORT_STORAGE_CAP_MB": "2048" }
 }

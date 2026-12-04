@@ -9,6 +9,7 @@ Cloudflare dashboard → **R2 Object Storage** → enable R2 → **Create bucket
 
 ## 2. Connect the GitHub repo
 Workers & Pages → **Create** → **Import a repository** → pick `piash-me/portfolio`.
+(First time: deploy the `cloudflare-migration` branch and test it; merge into `main` once it works.)
 - Project name: `thepiash` (must match `name` in `wrangler.jsonc`)
 - Root directory: `portfolio`
 - Build command: `npm run prebuild && npx opennextjs-cloudflare build`
@@ -21,11 +22,20 @@ Worker → **Settings → Variables and Secrets** → add as *Secret*:
 - `REPORT_PUBLISH_KEY` — your private publish key (long random text, 12+ characters). Only this key can publish, extend or delete shared reports.
 - Any geofence provider keys you had on Vercel (`ORS_API_KEY`, `HERE_API_KEY`, `TOMTOM_API_KEY`, `MAPBOX_API_KEY`, `GOOGLE_MAPS_API_KEY`).
 
-## 4. Test on the workers.dev address
+Optional: `REPORT_STORAGE_CAP_MB` (plain variable, default 2048 in `wrangler.jsonc`) — hard storage cap.
+
+## 4. Protection against charges
+- Stay on the **Workers Free** plan (do not upgrade). Over the daily request limit, visitors see an error page — no bill.
+- R2 is the only service that can bill (only above 10 GB storage / 1M writes / 10M reads per month).
+  The site refuses to publish once stored reports reach the cap (2 GB by default) and deletes expired reports.
+- **Notifications**: add a usage-based billing alert so Cloudflare emails you if any paid usage starts.
+- **Billing → Spend Management** (if available on your account): set a spending limit.
+
+## 5. Test on the workers.dev address
 Open the `*.workers.dev` URL Cloudflare shows. Check the home page, projects, the geofence tool,
 and the Delivery Analysis tool (run → share → open the link → enter password).
 
-## 5. Move the domain
+## 6. Move the domain
 1. Cloudflare → **Add a domain** → `thepiash.com`. Check that the imported DNS records include everything
    you use (especially **MX / email** records), then change the nameservers at your domain registrar to the two
    Cloudflare gives you.

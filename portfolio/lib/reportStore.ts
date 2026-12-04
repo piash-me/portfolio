@@ -16,6 +16,9 @@ export const ID_RE = /^[A-Za-z0-9]{16}$/;
 export const NAME_RE = /^(manifest\.json|f\d{1,3}-\d{1,4}\.bin)$/;
 export const MAX_CHUNK = 8 * 1024 * 1024;
 export const MAX_DAYS = 365;
+// Hard storage cap (protection against charges). R2 free tier is 10 GB; default cap 2 GB.
+export const capBytes = () => Math.max(50, Number(process.env.REPORT_STORAGE_CAP_MB || 2048)) * 1024 * 1024;
+export const MAX_REPORT_BYTES = 300 * 1024 * 1024; // one report can never be larger than this
 
 async function bucket(): Promise<R2Like | null> {
   try {

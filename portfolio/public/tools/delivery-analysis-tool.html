@@ -278,12 +278,13 @@ $('shBtn').onclick=()=>{const pw=$('shPw').value.trim(),key=$('shKey').value.tri
 async function doUpload(files,info){
  try{
   $('shNote').textContent='Encrypting and uploading…';
-  const r0=await fetch(API,{method:'POST',headers:hdr()});const j0=await r0.json();if(!r0.ok)throw new Error(j0.error||'Could not start');
+  const total=files.reduce((s,f)=>s+f.buf.byteLength,0);
+  const r0=await fetch(API,{method:'POST',headers:{...hdr(),'Content-Type':'application/json'},body:JSON.stringify({bytes:Math.round(total*1.01)})});const j0=await r0.json();if(!r0.ok)throw new Error(j0.error||'Could not start');
   const id=j0.id,salt=crypto.getRandomValues(new Uint8Array(16));
   const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(SH.pw),'PBKDF2',false,['deriveKey']);
   const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:ITER,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt']);
   const enc=async d=>{const iv=crypto.getRandomValues(new Uint8Array(12));const c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,d));const o=new Uint8Array(12+c.length);o.set(iv);o.set(c,12);return o};
-  const total=files.reduce((s,f)=>s+f.buf.byteLength,0);let done=0;const meta=[];
+  let done=0;const meta=[];
   for(let i=0;i<files.length;i++){const f=files[i],u=new Uint8Array(f.buf),n=Math.max(1,Math.ceil(u.length/CH));
    for(let k=0;k<n;k++){const part=u.subarray(k*CH,Math.min(u.length,(k+1)*CH));
     const r=await fetch(`${API}/${id}/files/f${i}-${k}.bin`,{method:'PUT',headers:hdr(),body:await enc(part)});if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||'Upload failed');
@@ -309,10 +310,12 @@ async function loadList(){const key=$('shKey').value.trim();if(key.length<12){$(
   const titles=JSON.parse(lsGet('dat_titles')||'{}');const d=x=>x?new Date(x).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'–';
   const left=x=>{const n=Math.ceil((Date.parse(x)-Date.now())/864e5);return n<=0?'<span class="tag2 x">expired</span>':`<span class="tag2">${n} day${n>1?'s':''} left</span>`};
   const rows=j.reports.filter(x=>x.complete);
-  $('shReports').innerHTML=rows.length?`<div class="note">${rows.length} report(s) · ${(j.totalSize/1e6).toFixed(1)} MB stored${j.removed?` · ${j.removed} expired report(s) deleted just now`:''}</div><table class="rl"><thead><tr><th>Report</th><th>Shared</th><th>Auto-delete</th><th>Size</th><th>Actions</th></tr></thead><tbody>`+
+  const MB=x=>(x/1048576).toFixed(x<1048576*10?1:0),pc=Math.min(100,j.totalSize/j.cap*100);
+  const store=`<div class="note" style="margin-bottom:4px">Storage used: <b>${MB(j.totalSize)} MB of ${MB(j.cap)} MB</b> (publishing stops at the limit, so storage stays inside the free tier)${j.removed?` · ${j.removed} expired report(s) deleted just now`:''}</div><div class="pbar" style="margin:0 0 8px"><i style="width:${pc.toFixed(1)}%;background:${pc>85?'var(--bad)':'var(--mag)'}"></i></div>`;
+  $('shReports').innerHTML=store+(rows.length?`<div class="note">${rows.length} report(s)</div><table class="rl"><thead><tr><th>Report</th><th>Shared</th><th>Auto-delete</th><th>Size</th><th>Actions</th></tr></thead><tbody>`+
    rows.map(x=>`<tr><td>${titles[x.id]||'<span class="note">(shared from another device)</span>'}<div class="note">/r/${x.id}</div></td><td>${d(x.created)}</td><td>${d(x.expires)} ${left(x.expires)}</td><td>${(x.size/1e6).toFixed(1)} MB</td>
     <td class="act"><button class="sec mini" data-a="copy" data-id="${x.id}">Copy link</button><button class="sec mini" data-a="ext" data-d="7" data-id="${x.id}">+7 days</button><button class="sec mini" data-a="ext" data-d="30" data-id="${x.id}">+30 days</button><button class="sec mini" data-a="date" data-id="${x.id}">Set date</button><button class="sec mini" data-a="del" data-id="${x.id}" style="color:var(--bad)">Delete</button></td></tr>`).join('')+'</tbody></table>'
-   :'No shared reports right now.'}
+   :'<div class="note">No shared reports right now.</div>')}
  catch(e){$('shReports').innerHTML='<span class="err">'+(e.message||'Could not load the list')+'</span>'}}
 $('shList').onclick=loadList;
 $('shReports').onclick=async e=>{const b=e.target.closest('button[data-a]');if(!b)return;const id=b.dataset.id,a=b.dataset.a;
