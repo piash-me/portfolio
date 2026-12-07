@@ -3,6 +3,19 @@
 The site now runs on **Cloudflare Workers** through the OpenNext adapter (Next.js 15).
 Shared delivery reports are stored in **Cloudflare R2**, encrypted in the browser before upload.
 
+## Fast path (automatic deploy from GitHub — works from a phone)
+The workflow `.github/workflows/cloudflare-deploy.yml` builds and deploys the site, creates the R2 bucket and sets the
+Worker secrets. You only add three GitHub secrets:
+1. Cloudflare → **My Profile → API Tokens → Create Token** → template **Edit Cloudflare Workers** → add permission
+   **Account · Workers R2 Storage · Edit** → Continue → Create → copy the token.
+2. Cloudflare → **Workers & Pages** → copy your **Account ID** (right side of the page).
+3. GitHub → `piash-me/portfolio` → **Settings → Secrets and variables → Actions → New repository secret**:
+   `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `REPORT_PUBLISH_KEY` (plus any geofence keys you used on Vercel).
+4. GitHub → **Actions → Deploy to Cloudflare → Run workflow** (branch `cloudflare-migration`). When it is green,
+   the site is live on `thepiash.<your-subdomain>.workers.dev`. Then do step 6 (domain) below.
+
+## Manual path
+
 ## 1. Create the report storage (once)
 Cloudflare dashboard → **R2 Object Storage** → enable R2 → **Create bucket** → name it `thepiash-reports`.
 (The name must match `wrangler.jsonc`.)
