@@ -56,7 +56,7 @@ export const fallbackSiteSettings: SiteSettings = {
   name: 'Mohammad Piash',
   currentTitle: 'E-commerce Operations | Logistics Technology | Last-Mile & Fleet Optimization | Project Management | Process Improvement | Operations Analytics',
   company: 'Al-Dawaa Medical Services Co.',
-  heroEyebrow: 'E-COMMERCE OPERATIONS & PLANNING',
+  heroEyebrow: 'E-COMMERCE OPERATIONS & TECHNICAL SPECIALIST',
   heroHeadline: 'Building efficient, |data-driven operations| at scale.',
   heroSubtext: "Behind every on-time delivery is a plan, a fleet and a system that worked. I build all three: planning operations, optimizing fleets and carriers, and working with technology teams on requirements, testing and root-cause fixes. Data shows me where to improve, and I build the tools to act on it. Curious by default, practical by habit.",
   roleTags: [
