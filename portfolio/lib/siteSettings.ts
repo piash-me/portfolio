@@ -58,7 +58,7 @@ export const fallbackSiteSettings: SiteSettings = {
   company: 'Al-Dawaa Medical Services Co.',
   heroEyebrow: 'E-COMMERCE OPERATIONS & PLANNING',
   heroHeadline: 'Building efficient, |data-driven operations| at scale.',
-  heroSubtext: "I started on the road as a delivery driver, and now I lead e-commerce last-mile operations across Saudi Arabia. I like the messy problems: routing, capacity, SLAs, processes that break at 6 pm. Then I build the tools and systems that fix them. Curious by default, practical by habit.",
+  heroSubtext: "I work across e-commerce last-mile operations, fleet planning and operations technology in Saudi Arabia. I like the messy problems: routing, capacity, SLAs, processes that break at 6 pm. Then I build the tools and systems that fix them. Curious by default, practical by habit.",
   roleTags: [
     'Last-Mile & Fleet Operations',
     'Operations Planning & Optimization',
@@ -69,9 +69,9 @@ export const fallbackSiteSettings: SiteSettings = {
   aboutHeadline: 'Every role built the next.',
   learningNote: 'Learning is my first choice — there is always another skill worth picking up.',
   timeline: [
-    { year: '2019', title: 'Delivery Driver — Mrsool & HungerStation', company: 'Buraydah, Al Qasim', description: 'Frontline last-mile delivery — the starting point for everything that followed.' },
-    { year: '2022', title: 'Delivery Driver', company: 'Al-Dawaa Medical Services Co. — Jazan', description: 'Moved into e-commerce delivery operations.' },
-    { year: '2022', title: 'Promoted to Regional E-commerce Operations Team Leader', company: 'Al-Dawaa Medical Services Co. — East Region', description: 'Took ownership of OTD, rider utilization, and team performance across the East Region.' },
+    { year: '2019', title: 'Field Delivery Operations — Mrsool & HungerStation', company: 'Buraydah, Al Qasim', description: 'Hands-on last-mile delivery execution, the foundation for the planning work that followed.' },
+    { year: '2022', title: 'Field Delivery Operations', company: 'Al-Dawaa Medical Services Co. — Jazan', description: 'Moved into e-commerce delivery operations.' },
+    { year: '2022', title: 'Promoted to E-commerce Operations Team Leader', company: 'Al-Dawaa Medical Services Co. — East Region', description: 'Took ownership of OTD, rider utilization, and team performance across the East Region.' },
     { year: '2025 – Present', title: 'E-commerce Operations & Technical Specialist', company: 'Al-Dawaa Medical Services Co. — Riyadh', description: 'Planning and optimizing last-mile delivery, and working with technology teams on requirements, UAT, system validation and root cause analysis.' },
   ],
   stats: [
@@ -96,13 +96,11 @@ export const fallbackSiteSettings: SiteSettings = {
       'Use a data-driven approach, with Excel and Power BI reporting, to identify improvement opportunities.',
     ]},
     { role: 'E-commerce Operations Team Leader', org: 'Al-Dawaa Medical Services Co. — Al Khobar (Hybrid)', period: 'Sep 2022 – Sep 2025', points: [
-      'Promoted from Delivery Driver, taking ownership of OTD, rider utilization and team performance across the East Region.',
+      'Promoted from field delivery operations, taking ownership of OTD, rider utilization and team performance across the East Region.',
     ]},
-    { role: 'Delivery Driver', org: 'Al-Dawaa Medical Services Co. — Jazan Region', period: 'Mar 2022 – Sep 2022', points: [
-      'Frontline last-mile delivery execution ahead of promotion to Team Leader.',
-    ]},
-    { role: 'Delivery Driver', org: 'HungerStation & Mrsool — Buraydah, Al Qasim', period: 'Jan 2019 – Feb 2022', points: [
-      'Three years of frontline last-mile delivery across two major Saudi delivery platforms.',
+    { role: 'Last-Mile Field Delivery Operations', org: 'Mrsool & HungerStation (Buraydah, Al Qasim); Al-Dawaa Medical Services Co. (Jazan)', period: 'Jan 2019 – Sep 2022', points: [
+      'Hands-on last-mile delivery execution across two major Saudi delivery platforms and, from Mar 2022, Al-Dawaa e-commerce delivery operations in the Jazan Region.',
+      'Built the frontline knowledge of routes, customers and delivery constraints that informs operational planning today.',
     ]},
     { role: 'WordPress Developer & Frontend Web Developer', org: 'Fiverr (Freelance) — Riyadh', period: 'Jan 2019 – Mar 2021', points: [
       'Built and customized WordPress sites and frontend web projects for freelance clients.',
