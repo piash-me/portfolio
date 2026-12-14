@@ -54,7 +54,7 @@ export type SiteSettings = {
 // Site content. Edit the values below and commit; the site rebuilds automatically.
 export const fallbackSiteSettings: SiteSettings = {
   name: 'Mohammad Piash',
-  currentTitle: 'E-commerce Operations Team Leader | Last-Mile Delivery Operations | Operations Analytics | Process Optimization | Performance Improvement',
+  currentTitle: 'E-commerce Operations | Logistics Technology | Last-Mile & Fleet Optimization | Project Management | Process Improvement | Operations Analytics',
   company: 'Al-Dawaa Medical Services Co.',
   heroEyebrow: 'E-COMMERCE OPERATIONS & PLANNING',
   heroHeadline: 'Building efficient, |data-driven operations| at scale.',
@@ -72,7 +72,7 @@ export const fallbackSiteSettings: SiteSettings = {
     { year: '2019', title: 'Delivery Driver — Mrsool & HungerStation', company: 'Buraydah, Al Qasim', description: 'Frontline last-mile delivery — the starting point for everything that followed.' },
     { year: '2022', title: 'Delivery Driver', company: 'Al-Dawaa Medical Services Co. — Jazan', description: 'Moved into e-commerce delivery operations.' },
     { year: '2022', title: 'Promoted to Regional E-commerce Operations Team Leader', company: 'Al-Dawaa Medical Services Co. — East Region', description: 'Took ownership of OTD, rider utilization, and team performance across the East Region.' },
-    { year: '2026 – Present', title: 'Promoted to E-commerce Operations Team Leader', company: 'Al-Dawaa Medical Services Co. — All Regions', description: 'Expanded from East Region to operations monitoring and performance oversight across all regions nationwide.' },
+    { year: '2025 – Present', title: 'E-commerce Operations & Technical Specialist', company: 'Al-Dawaa Medical Services Co. — Riyadh', description: 'Planning and optimizing last-mile delivery, and working with technology teams on requirements, UAT, system validation and root cause analysis.' },
   ],
   stats: [
     { label: 'Years in E-commerce Ops', value: 4, suffix: '+' },
@@ -88,17 +88,18 @@ export const fallbackSiteSettings: SiteSettings = {
     { platform: 'WhatsApp', url: 'https://wa.me/966562677858' },
   ],
   experience: [
-    { role: 'E-commerce Operations Team Leader', org: 'Al-Dawaa Medical Services Co. — All Regions', period: '2026 – Present', points: [
-      'Promoted from Regional E-commerce Operations Team Leader (East Region) to oversee last-mile operations monitoring and performance across all regions nationwide.',
-      'Own On-Time Delivery (OTD), cost-per-delivery (CPD/CPO), and rider utilization across the last-mile fleet at national scale.',
-      'Manage delivery workflows through last-mile technology platforms and coordinate with support teams on issue resolution.',
-      'Use a data-driven approach — Excel, Power BI — to identify improvement opportunities and drive continuous improvement.',
+    { role: 'E-commerce Operations & Technical Specialist', org: 'Al-Dawaa Medical Services Co. — Riyadh (Hybrid)', period: 'Sep 2025 – Present', points: [
+      'Plan and optimize delivery operations by analyzing demand, fleet capacity, driver utilization, delivery performance and operational constraints, for standard and quick-commerce.',
+      'Work with technology teams and solution providers to turn business and operational requirements into system capabilities: requirement analysis, process design, UAT and system validation.',
+      'Investigate issues, run Root Cause Analysis and drive continuous improvement of last-mile platforms and operational workflows.',
+      'Support fleet planning and management: fleet capacity, vehicle availability, driver allocation, utilization, serviceability and operational readiness.',
+      'Use a data-driven approach, with Excel and Power BI reporting, to identify improvement opportunities.',
     ]},
-    { role: 'Regional E-commerce Operations Team Leader', org: 'Al-Dawaa Medical Services Co. — East Region', period: 'Sep 2022 – 2026', points: [
-      'Promoted from Delivery Driver to Regional E-commerce Operations Team Leader, taking ownership of OTD, rider utilization, and team performance across the East Region.',
+    { role: 'E-commerce Operations Team Leader', org: 'Al-Dawaa Medical Services Co. — Al Khobar (Hybrid)', period: 'Sep 2022 – Sep 2025', points: [
+      'Promoted from Delivery Driver, taking ownership of OTD, rider utilization and team performance across the East Region.',
     ]},
     { role: 'Delivery Driver', org: 'Al-Dawaa Medical Services Co. — Jazan Region', period: 'Mar 2022 – Sep 2022', points: [
-      'Frontline last-mile delivery execution ahead of promotion to Regional E-commerce Operations Team Leader.',
+      'Frontline last-mile delivery execution ahead of promotion to Team Leader.',
     ]},
     { role: 'Delivery Driver', org: 'HungerStation & Mrsool — Buraydah, Al Qasim', period: 'Jan 2019 – Feb 2022', points: [
       'Three years of frontline last-mile delivery across two major Saudi delivery platforms.',
