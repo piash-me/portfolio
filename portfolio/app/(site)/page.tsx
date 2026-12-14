@@ -135,7 +135,7 @@ export default function HomePage() {
           </div>
 
           <div className="flex justify-center md:justify-end order-first md:order-last">
-            <div className="relative w-52 sm:w-64 h-56 sm:w-64 sm:h-64">
+            <div className="relative w-52 h-52 sm:w-64 sm:h-64">
               <div className="absolute -inset-3 rounded-[2rem] blur-2xl photo-glow" style={{ background: 'linear-gradient(135deg, rgb(var(--accent-rgb)), rgb(var(--accent-soft-rgb)))' }} />
               <div className="absolute -inset-1.5 rounded-[2.25rem] photo-ring" style={{ border: '1.5px solid rgb(var(--accent-rgb))' }} />
               <div className="absolute -inset-1.5 rounded-[2.25rem] photo-ring-dark" style={{ border: '1.5px solid transparent' }} />
