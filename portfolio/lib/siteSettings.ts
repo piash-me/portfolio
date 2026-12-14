@@ -56,7 +56,7 @@ export const fallbackSiteSettings: SiteSettings = {
   name: 'Mohammad Piash',
   currentTitle: 'E-commerce Operations | Logistics Technology | Last-Mile & Fleet Optimization | Project Management | Process Improvement | Operations Analytics',
   company: 'Al-Dawaa Medical Services Co.',
-  heroEyebrow: 'E-COMMERCE OPERATIONS & TECHNICAL SPECIALIST',
+  heroEyebrow: 'E-COMMERCE OPERATIONS | LOGISTICS TECHNOLOGY',
   heroHeadline: 'Building efficient, |data-driven operations| at scale.',
   heroSubtext: "Behind every on-time delivery is a plan, a fleet and a system that worked. I build all three: planning operations, optimizing fleets and carriers, and working with technology teams on requirements, testing and root-cause fixes. Data shows me where to improve, and I build the tools to act on it. Curious by default, practical by habit.",
   roleTags: [
@@ -72,7 +72,7 @@ export const fallbackSiteSettings: SiteSettings = {
   timeline: [
     { year: '2019', title: 'Field Delivery Operations — Mrsool & HungerStation', company: 'Buraydah, Al Qasim', description: 'Hands-on last-mile delivery execution, the foundation for the planning work that followed.' },
     { year: '2022', title: 'Field Delivery Operations', company: 'Al-Dawaa Medical Services Co. — Jazan', description: 'Moved into e-commerce delivery operations.' },
-    { year: '2022', title: 'Promoted to E-commerce Operations Team Leader', company: 'Al-Dawaa Medical Services Co. — East Region', description: 'Took ownership of OTD, rider utilization, and team performance across the East Region.' },
+    { year: '2022', title: 'E-commerce Operations Team Leader', company: 'Al-Dawaa Medical Services Co. — East Region', description: 'Took ownership of OTD, rider utilization, and team performance across the East Region.' },
     { year: '2025 – Present', title: 'E-commerce Operations & Technical Specialist', company: 'Al-Dawaa Medical Services Co. — Riyadh', description: 'Planning and optimizing last-mile delivery, and working with technology teams on requirements, UAT, system validation and root cause analysis.' },
   ],
   stats: [
@@ -97,7 +97,7 @@ export const fallbackSiteSettings: SiteSettings = {
       'Use a data-driven approach, with Excel and Power BI reporting, to identify improvement opportunities.',
     ]},
     { role: 'E-commerce Operations Team Leader', org: 'Al-Dawaa Medical Services Co. — Al Khobar (Hybrid)', period: 'Sep 2022 – Sep 2025', points: [
-      'Promoted from field delivery operations, taking ownership of OTD, rider utilization and team performance across the East Region.',
+      'Took ownership of OTD, rider utilization and team performance across the East Region.',
     ]},
     { role: 'Last-Mile Field Delivery Operations', org: 'Mrsool & HungerStation (Buraydah, Al Qasim); Al-Dawaa Medical Services Co. (Jazan)', period: 'Jan 2019 – Sep 2022', points: [
       'Hands-on last-mile delivery execution across two major Saudi delivery platforms and, from Mar 2022, Al-Dawaa e-commerce delivery operations in the Jazan Region.',
